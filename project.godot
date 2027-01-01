@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Signal From Space 2"
-config/version="0.1.0-dev40"
+config/version="0.1.1-public"
 config/tags=PackedStringArray("maybe_good", "wip")
 run/main_scene="uid://bp01rq2ujfdwd"
 config/features=PackedStringArray("4.8", "Forward Plus")

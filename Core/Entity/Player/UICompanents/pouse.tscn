@@ -48,9 +48,10 @@ theme_override_constants/margin_bottom = 75
 
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer/MarginContainer" unique_id=1370065088]
 layout_mode = 2
-current_tab = 0
+current_tab = 1
 
 [node name="Saves" type="MarginContainer" parent="VBoxContainer/MarginContainer/TabContainer" unique_id=814000517]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 35
 theme_override_constants/margin_top = 35
@@ -91,9 +92,15 @@ layout_mode = 2
 save_name = "Save6"
 
 [node name="Settings" type="VBoxContainer" parent="VBoxContainer/MarginContainer/TabContainer" unique_id=218461107]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/MarginContainer/TabContainer/Settings" unique_id=1392531335]
+layout_mode = 2
+size_flags_vertical = 3
+text = "To open the map selector use the 'F4' key
+To Noclip is: 'V'
+Press 'X' to fast quit"
 
 [node name="Label" type="Label" parent="." unique_id=397299014]
 z_index = 1

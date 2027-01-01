@@ -424,6 +424,16 @@ theme_override_colors/font_shadow_color = Color(0.06500003, 0.26, 0.026000006, 1
 theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7ise8")
 
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=469364546]
+z_index = 1
+offset_top = 23.0
+offset_right = 156.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.06500003, 0.26, 0.026000006, 1)
+theme_override_font_sizes/font_size = 20
+text = "Godot Version: 4.8.stable"
+
 [node name="BG" type="Control" parent="CanvasLayer" unique_id=1007007938]
 layout_mode = 3
 anchors_preset = 15
@@ -497,8 +507,7 @@ offset_transform_rotation = 0.41887903
 theme_override_colors/font_color = Color(0.27072474, 0.82306916, 0.9999998, 1)
 theme_override_colors/font_shadow_color = Color(0.3962599, 3.128499e-07, 0.22506207, 1)
 theme_override_font_sizes/font_size = 25
-text = "Something In The Way
-nirvana"
+text = "Open Source Now"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1110395763]
