@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://d3pjvskayfk1u"]
+
+[ext_resource type="PackedScene" uid="uid://bq1lcnubkgo7g" path="res://Core/Entity/Player/Player.tscn" id="2_6t6sv"]
+[ext_resource type="Script" uid="uid://bphvpxgpsa8t2" path="res://Core/Systems/TickSystem/game_override/player_stats_change.gd" id="2_q0742"]
+[ext_resource type="PackedScene" uid="uid://1t7m5dduht0k" path="res://Core/Systems/TickSystem/Component/tick_manager.tscn" id="2_scjaf"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_a2nus"]
+rayleigh_color = Color(0.23486048, 0.9275778, 0.99999994, 1)
+
+[sub_resource type="Sky" id="Sky_sap4f"]
+sky_material = SubResource("PhysicalSkyMaterial_a2nus")
+
+[sub_resource type="Environment" id="Environment_pv035"]
+background_mode = 2
+background_energy_multiplier = 2.3
+sky = SubResource("Sky_sap4f")
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.2620866, 0.6005042, 0.7033316, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.6245081
+fog_depth_begin = 20.0
+fog_depth_end = 75.0
+volumetric_fog_density = 0.3042
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 155.54
+volumetric_fog_detail_spread = 1.0606606
+volumetric_fog_ambient_inject = 16.0
+volumetric_fog_sky_affect = 0.0
+
+[node name="1Test" type="Node3D" unique_id=2026472481]
+
+[node name="Env" type="Node3D" parent="." unique_id=1973635008]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=1295012362]
+environment = SubResource("Environment_pv035")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=1847752267]
+transform = Transform3D(1, 0, 0, 0, -0.6691307, 0.74314475, 0, -0.7431448, -0.6691306, 0, 0, 0)
+light_color = Color(0.9454569, 0.82229626, 0.7295633, 1)
+light_energy = 1.019
+shadow_enabled = true
+
+[node name="Audio" type="Node3D" parent="." unique_id=79810818]
+
+[node name="WorldAmbient" type="Node3D" parent="Audio" unique_id=1052400896]
+
+[node name="Other" type="Node3D" parent="Audio" unique_id=877168863]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio/Other" unique_id=563556479]
+volume_db = 5.0
+autoplay = true
+bus = &"Ambient"
+
+[node name="Walking" type="Node3D" parent="." unique_id=1325762526]
+
+[node name="Decorate" type="Node3D" parent="Walking" unique_id=1817672294]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking" unique_id=1200019667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(5, 0.5, 5)
+
+[node name="GameObjects" type="Node3D" parent="." unique_id=1470204371]
+
+[node name="Props" type="Node3D" parent="GameObjects" unique_id=1308132388]
+
+[node name="Entity" type="Node3D" parent="GameObjects" unique_id=560550866]
+
+[node name="Player" parent="GameObjects/Entity" unique_id=509567977 instance=ExtResource("2_6t6sv")]
+
+[node name="GameManager" type="Node" parent="." unique_id=2109122711]
+
+[node name="TickManager" parent="GameManager" unique_id=731469036 instance=ExtResource("2_scjaf")]
+
+[node name="player_stats_change" type="Node" parent="GameManager/TickManager" unique_id=517657154]
+script = ExtResource("2_q0742")

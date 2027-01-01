@@ -1,0 +1,753 @@
+[gd_scene format=3 uid="uid://bp01rq2ujfdwd"]
+
+[ext_resource type="Script" uid="uid://dvt738tikhjbx" path="res://Game/Scenes/Menus/Start/set_version.gd" id="1_7ise8"]
+[ext_resource type="Texture2D" uid="uid://7nwu1hb7ekdh" path="res://Content/Materials/Sprites/GameBG/MenuBG.png" id="1_kce0h"]
+[ext_resource type="Script" uid="uid://bqj6h40cveuif" path="res://Game/Scenes/Menus/Start/ButtonMg.gd" id="2_7ise8"]
+[ext_resource type="Shader" uid="uid://b11p0vtptc268" path="res://Core/Entity/Player/Shaders/ShaderCRT.gdshader" id="4_5b5f4"]
+[ext_resource type="AudioStream" uid="uid://dfmtagmed6dhx" path="res://Content/Audio/COMMON/UI/btn_hover.wav" id="4_7ise8"]
+[ext_resource type="AudioStream" uid="uid://fs8s5im3kcm8" path="res://Content/Audio/OST/Portal/HavaNagila.mp3" id="6_7ise8"]
+[ext_resource type="AudioStream" uid="uid://djui21b5t2xn6" path="res://Content/Audio/UI/Shit/Welcome.mp3" id="6_yduww"]
+[ext_resource type="PackedScene" uid="uid://c3b0efhyes5fx" path="res://Content/Models/Maps/ShitMap/ShitMap.glb" id="8_4u5ml"]
+[ext_resource type="Texture2D" uid="uid://du1hs1vgiyhaf" path="res://Content/Models/Maps/ShitMap/Mountaing.png" id="9_fjjmc"]
+[ext_resource type="Texture2D" uid="uid://beelet8lpcioo" path="res://Content/Models/Test/Marsianin_Skin.png" id="10_yduww"]
+
+[sub_resource type="Gradient" id="Gradient_4true"]
+colors = PackedColorArray(0.27185845, 0.19550002, 0.85, 0.62352943, 0.85, 0.19550002, 0.20640817, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hq0hr"]
+gradient = SubResource("Gradient_4true")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4true"]
+texture = SubResource("GradientTexture1D_hq0hr")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qe4fa"]
+bg_color = Color(0.85, 0.85, 0.85, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45dco"]
+shader = ExtResource("4_5b5f4")
+shader_parameter/color_levels = 8.000000284999999
+
+[sub_resource type="Shader" id="Shader_u2qt6"]
+code = "shader_type sky;
+
+// ============================================================
+// PROCEDURAL STARFIELD + SHOOTING STARS
+// Clean modular version
+// ============================================================
+
+group_uniforms General;
+uniform vec3 sky_color : source_color = vec3(0.003, 0.004, 0.015);
+uniform float brightness : hint_range(0.0, 10.0, 0.05) = 1.0;
+uniform float exposure : hint_range(0.1, 5.0, 0.05) = 1.0;
+
+// ============================================================
+// Distribution
+// ============================================================
+group_uniforms Distribution;
+uniform float star_density : hint_range(5.0, 250.0, 1.0) = 100.0;
+uniform float star_threshold : hint_range(0.0, 0.99, 0.01) = 0.65;
+uniform float star_size : hint_range(0.001, 0.15, 0.001) = 0.025;
+uniform float star_size_randomness : hint_range(0.0, 1.0, 0.01) = 0.8;
+uniform float star_brightness_randomness : hint_range(0.0, 1.0, 0.01) = 0.8;
+
+// ============================================================
+// Colors
+// ============================================================
+group_uniforms Colors;
+uniform vec3 star_color : source_color = vec3(0.8, 0.85, 1.0);
+uniform vec3 blue_star_color : source_color = vec3(0.3, 0.5, 1.0);
+uniform vec3 red_star_color : source_color = vec3(1.0, 0.35, 0.25);
+uniform float colored_star_amount : hint_range(0.0, 1.0, 0.01) = 0.4;
+uniform float color_variation : hint_range(0.0, 1.0, 0.01) = 0.8;
+
+// ============================================================
+// Clusters
+// ============================================================
+group_uniforms Clusters;
+uniform float cluster_strength : hint_range(0.0, 1.0, 0.01) = 0.7;
+uniform float cluster_scale : hint_range(0.1, 10.0, 0.1) = 2.0;
+uniform float cluster_contrast : hint_range(0.1, 3.0, 0.1) = 1.5;
+
+// ============================================================
+// Motion (regular stars) — теперь работает по любой оси
+// ============================================================
+group_uniforms Motion;
+uniform float movement_speed : hint_range(0.0, 2.0, 0.01) = 0.03;
+uniform vec3 movement_direction = vec3(0.0, 1.0, 0.0);   // ось вращения (обычно Y)
+uniform float twinkle_speed : hint_range(0.0, 10.0, 0.1) = 1.5;
+uniform float twinkle_amount : hint_range(0.0, 1.0, 0.01) = 0.12;
+
+// ============================================================
+// Shooting Stars
+// ============================================================
+group_uniforms Shooting_Stars;
+uniform bool enable_shooting_stars = true;
+uniform int shooting_star_count : hint_range(1, 24, 1) = 8;
+uniform float shooting_frequency : hint_range(0.15, 5.0, 0.05) = 1.1;
+uniform float shooting_speed : hint_range(0.4, 8.0, 0.05) = 2.4;
+uniform float trail_length : hint_range(0.04, 0.7, 0.01) = 0.32;
+uniform float trail_thickness : hint_range(0.001, 0.025, 0.0005) = 0.0065;
+uniform float trail_taper : hint_range(0.0, 1.0, 0.01) = 0.85;      // насколько сильно хвост утончается
+uniform float head_size_mult : hint_range(0.5, 3.0, 0.05) = 1.4;    // голова чуть толще хвоста
+uniform float shooting_brightness : hint_range(0.5, 25.0, 0.1) = 7.5;
+uniform vec3 shooting_color : source_color = vec3(0.92, 0.96, 1.0);
+uniform float fall_angle : hint_range(0.0, 1.0, 0.01) = 0.72;
+uniform float shooting_randomness : hint_range(0.0, 1.0, 0.01) = 0.75;
+uniform float path_spread : hint_range(0.0, 1.5, 0.05) = 0.9;       // разброс траекторий
+
+// ============================================================
+// Hash & Noise
+// ============================================================
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float hash31(vec3 p) {
+	p = fract(p * 0.1031);
+	p += dot(p, p.yzx + 33.33);
+	return fract((p.x + p.y) * p.z);
+}
+
+vec3 hash33(vec3 p) {
+	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+	p += dot(p, p.yxz + 33.33);
+	return fract((p.xxy + p.yxx) * p.zyx);
+}
+
+float noise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+vec2 voronoi3(vec3 x) {
+	vec3 p = floor(x);
+	vec3 f = fract(x);
+	float res = 8.0;
+	float id = 0.0;
+	for (int k = -1; k <= 1; k++)
+	for (int j = -1; j <= 1; j++)
+	for (int i = -1; i <= 1; i++) {
+		vec3 b = vec3(float(i), float(j), float(k));
+		vec3 r = b - f + hash33(p + b);
+		float d = dot(r, r);
+		if (d < res) {
+			res = d;
+			id = dot(p + b, vec3(1.0, 57.0, 113.0));
+		}
+	}
+	return vec2(sqrt(res), id);
+}
+
+// Rodrigues rotation around arbitrary axis
+vec3 rotate_around_axis(vec3 v, vec3 axis, float angle) {
+	axis = normalize(axis);
+	float s = sin(angle);
+	float c = cos(angle);
+	return v * c + cross(axis, v) * s + axis * dot(axis, v) * (1.0 - c);
+}
+
+// ============================================================
+// 1. Regular stars
+// ============================================================
+vec3 process_regular_stars(vec3 dir) {
+	vec3 col = vec3(0.0);
+	
+	// Cluster mask
+	float longitude = atan(dir.z, dir.x);
+	float latitude  = asin(clamp(dir.y, -1.0, 1.0));
+	vec2 uv = vec2(longitude * 0.1591549 + 0.5, latitude * 0.3183099 + 0.5);
+	
+	float cluster_noise = noise2(uv * cluster_scale * 12.0);
+	float cluster_mask = mix(
+		1.0,
+		smoothstep(0.2, 0.8, cluster_noise) * cluster_contrast,
+		cluster_strength
+	);
+	cluster_mask = clamp(cluster_mask, 0.0, 2.0);
+	
+	for (int layer = 0; layer < 3; layer++) {
+		float layer_id = float(layer);
+		float scale = star_density * (0.55 + layer_id * 0.55);
+		
+		vec2 v = voronoi3(dir * scale + layer_id * 19.7);
+		float dist = v.x;
+		float cell_id = v.y;
+		
+		float random_value = hash31(vec3(cell_id, layer_id, 7.3));
+		float density_threshold = clamp(
+			star_threshold - cluster_mask * cluster_strength * 0.18,
+			0.0, 0.99
+		);
+		
+		if (random_value > density_threshold) {
+			float size_random = hash31(vec3(cell_id, 19.7, layer_id));
+			float size = star_size * mix(
+				1.0 - star_size_randomness,
+				1.0 + star_size_randomness,
+				size_random
+			) * (1.0 - layer_id * 0.22);
+			
+			float star = 1.0 - smoothstep(size * 0.12, size, dist);
+			
+			float random_brightness = hash31(vec3(cell_id, 127.41, layer_id));
+			float star_power = mix(
+				1.0 - star_brightness_randomness,
+				1.0 + star_brightness_randomness,
+				random_brightness
+			);
+			
+			float color_random = hash31(vec3(cell_id, 53.27, layer_id));
+			vec3 chosen_color = star_color;
+			if (color_random < colored_star_amount * 0.5) {
+				chosen_color = mix(star_color, blue_star_color, color_variation);
+			} else if (color_random > 1.0 - colored_star_amount * 0.5) {
+				chosen_color = mix(star_color, red_star_color, color_variation);
+			}
+			
+			float twinkle_phase = hash31(vec3(cell_id, 91.13, layer_id)) * 6.2831853;
+			float twinkle = 1.0 - twinkle_amount * 0.5
+				+ sin(TIME * twinkle_speed + twinkle_phase) * twinkle_amount * 0.5;
+			
+			col += chosen_color * star * star_power * twinkle * cluster_mask;
+		}
+	}
+	
+	return col * brightness * exposure;
+}
+
+// ============================================================
+// 2. Shooting stars (comets with tapering tail)
+// ============================================================
+float single_shooting_star(vec3 view_dir, float seed, float global_time) {
+	vec3 rnd = hash33(vec3(seed * 19.1, seed * 73.3, seed * 5.7));
+	
+	// Большой разброс стартовых точек
+	vec3 start = normalize(vec3(
+		(rnd.x * 2.0 - 1.0) * (0.6 + path_spread * 0.8),
+		0.25 + rnd.y * 0.75,
+		(rnd.z * 2.0 - 1.0) * (0.6 + path_spread * 0.8)
+	));
+	
+	// Направление падения с большим разбросом
+	vec3 preferred = normalize(mix(
+		vec3(rnd.x * 2.0 - 1.0, -0.15, rnd.z * 2.0 - 1.0),
+		vec3((rnd.x - 0.5) * 1.6, -1.0, (rnd.z - 0.5) * 1.6),
+		fall_angle
+	));
+	vec3 fall_dir = normalize(mix(
+		preferred,
+		normalize(rnd * 2.0 - 1.0),
+		shooting_randomness * 0.85
+	));
+	
+	// Добавляем дополнительный разброс траектории
+	fall_dir = normalize(fall_dir + (hash33(rnd + 11.3) * 2.0 - 1.0) * path_spread * 0.35);
+	
+	float lifetime = 0.65 + rnd.x * 1.1;
+	float cycle = lifetime / max(shooting_frequency, 0.05);
+	float local_t = mod(global_time + seed * 41.3, cycle);
+	float progress = local_t / lifetime;
+	
+	if (progress > 1.0) return 0.0;
+	
+	float max_travel = 0.50 + trail_length * 1.1;
+	float travel = progress * max_travel;
+	
+	vec3 head = normalize(start + fall_dir * travel);
+	
+	float trail_start = max(travel - trail_length * 0.65, 0.0);
+	vec3 tail = normalize(start + fall_dir * trail_start);
+	
+	// Расстояние до отрезка
+	vec3 line = head - tail;
+	float line_len2 = max(dot(line, line), 1e-6);
+	float t_proj = clamp(dot(view_dir - tail, line) / line_len2, 0.0, 1.0);
+	vec3 closest = tail + line * t_proj;
+	
+	float dist = length(cross(view_dir, closest));
+	
+	// Утончение хвоста (comet-style)
+	float along = t_proj; // 0 = хвост, 1 = голова
+	float taper = mix(1.0 - trail_taper, 1.0, along);   // хвост тоньше
+	float thick = trail_thickness * taper * (0.75 + rnd.y * 0.5);
+	
+	// Голова чуть толще
+	float head_thick = thick * mix(1.0, head_size_mult, smoothstep(0.7, 1.0, along));
+	
+	float core = 1.0 - smoothstep(0.0, head_thick, dist);
+	float glow = 1.0 - smoothstep(0.0, head_thick * 2.8, dist);
+	
+	// Яркость: голова ярче, хвост плавно гаснет
+	float head_boost = mix(0.25, 1.6, pow(along, 1.4));
+	float fade = sin(progress * 3.14159265);
+	fade *= smoothstep(0.0, 0.1, progress) * smoothstep(1.0, 0.78, progress);
+	
+	float intensity = (core * 2.4 + glow * 0.5) * head_boost * fade;
+	intensity *= (0.6 + rnd.z * 0.8);
+	
+	return max(intensity, 0.0);
+}
+
+vec3 process_shooting_stars(vec3 dir) {
+	if (!enable_shooting_stars || shooting_star_count <= 0) {
+		return vec3(0.0);
+	}
+	
+	vec3 col = vec3(0.0);
+	float t = TIME * shooting_speed;
+	
+	for (int i = 0; i < 24; i++) {
+		if (i >= shooting_star_count) break;
+		
+		float seed = float(i) * 19.73 + 3.1415;
+		float intensity = single_shooting_star(dir, seed, t);
+		col += shooting_color * intensity;
+	}
+	
+	return col * shooting_brightness * exposure;
+}
+
+// ============================================================
+// 3. Combine everything
+// ============================================================
+void sky() {
+	vec3 dir = normalize(EYEDIR);
+	
+	// Правильное вращение вокруг произвольной оси (movement_direction)
+	if (movement_speed > 0.0001) {
+		float angle = TIME * movement_speed * 0.04;
+		dir = rotate_around_axis(dir, movement_direction, angle);
+	}
+	
+	vec3 col = sky_color;
+	
+	// Обычные звёзды
+	col += process_regular_stars(dir);
+	
+	// Падающие звёзды
+	col += process_shooting_stars(dir);
+	
+	COLOR = col;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilu3q"]
+shader = SubResource("Shader_u2qt6")
+shader_parameter/sky_color = Color(0.0074905558, 0.07603928, 0.10334303, 1)
+shader_parameter/brightness = 1.0000000149012
+shader_parameter/exposure = 1.0
+shader_parameter/star_density = 50.0
+shader_parameter/star_threshold = 0.8499999810008
+shader_parameter/star_size = 0.10000000475
+shader_parameter/star_size_randomness = 0.2999999932944
+shader_parameter/star_brightness_randomness = 0.999999977648
+shader_parameter/star_color = Color(0.8, 0.85, 1, 1)
+shader_parameter/blue_star_color = Color(0.3, 0.5, 1, 1)
+shader_parameter/red_star_color = Color(1, 0.95000005, 0.25, 1)
+shader_parameter/colored_star_amount = 0.32999999262384
+shader_parameter/color_variation = 0.65999998524768
+shader_parameter/cluster_strength = 0.999999977648
+shader_parameter/cluster_scale = 2.30000003427276
+shader_parameter/cluster_contrast = 1.5000000223518
+shader_parameter/movement_speed = 0.1999999955296
+shader_parameter/movement_direction = Vector3(1, -1, 0)
+shader_parameter/twinkle_speed = 0.80000001192096
+shader_parameter/twinkle_amount = 0.999999977648
+shader_parameter/enable_shooting_stars = true
+shader_parameter/shooting_star_count = 19
+shader_parameter/shooting_frequency = 0.25000000745058004
+shader_parameter/shooting_speed = 0.40000000596046
+shader_parameter/trail_length = 0.69999998435361
+shader_parameter/trail_thickness = 0.0010000000475
+shader_parameter/trail_taper = 0.999999977648
+shader_parameter/head_size_mult = 1.5000000149012
+shader_parameter/shooting_brightness = 6.30000008642696
+shader_parameter/shooting_color = Color(1, 0.8666667, 0, 1)
+shader_parameter/fall_angle = 1.0
+shader_parameter/shooting_randomness = 1.0
+shader_parameter/path_spread = 0.7500000111759
+
+[sub_resource type="Sky" id="Sky_u2qt6"]
+sky_material = SubResource("ShaderMaterial_ilu3q")
+
+[sub_resource type="Environment" id="Environment_ghnl7"]
+background_mode = 2
+background_energy_multiplier = 2.3
+sky = SubResource("Sky_u2qt6")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.244, 0.33500004, 0.4, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 2.219143
+fog_depth_end = 250.0
+volumetric_fog_density = 0.3042
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 155.54
+volumetric_fog_detail_spread = 1.0606606
+volumetric_fog_ambient_inject = 16.0
+volumetric_fog_sky_affect = 0.0
+
+[node name="Menu" type="Control" unique_id=776350201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1565535823]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1907040311]
+z_index = 1
+offset_right = 156.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.06500003, 0.26, 0.026000006, 1)
+theme_override_font_sizes/font_size = 20
+script = ExtResource("1_7ise8")
+
+[node name="BG" type="Control" parent="CanvasLayer" unique_id=1007007938]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="CanvasLayer/BG" unique_id=807160083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kce0h")
+expand_mode = 1
+
+[node name="Ui" type="Control" parent="CanvasLayer" unique_id=118980895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="CanvasLayer/Ui" unique_id=1685353897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1159844397]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_top = 67
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer" unique_id=732104361]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer/MarginContainer" unique_id=2104316615]
+custom_minimum_size = Vector2(6.25, 37.065)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4true")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer/MarginContainer" unique_id=596947486]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GameName" type="Label" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer/MarginContainer/MarginContainer2" unique_id=1491607940]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.06500003, 0.26, 0.026000006, 1)
+theme_override_font_sizes/font_size = 150
+text = "Signal From Space 2"
+
+[node name="ShitLabel" type="Label" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer/MarginContainer/MarginContainer2" unique_id=1348756943]
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, -40)
+offset_transform_rotation = 0.41887903
+theme_override_colors/font_color = Color(0.27072474, 0.82306916, 0.9999998, 1)
+theme_override_colors/font_shadow_color = Color(0.3962599, 3.128499e-07, 0.22506207, 1)
+theme_override_font_sizes/font_size = 25
+text = "Something In The Way
+nirvana"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1110395763]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 6
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2" unique_id=1838782510]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer" unique_id=1850542756]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2" unique_id=605857566]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("2_7ise8")
+
+[node name="Button2" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1440825325]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Start game"
+
+[node name="Button5" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1147514909]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Debug Maps"
+
+[node name="Button8" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1296284431]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Help"
+
+[node name="Button6" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1143133716]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Settings"
+
+[node name="Button4" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1868259470]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Credits"
+
+[node name="Button3" type="Button" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=868959494]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.34652165, 0.45357615, 1)
+theme_override_colors/font_hover_color = Color(0.80522966, 0.84436536, 7.70092e-07, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qe4fa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qe4fa")
+text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer2/MarginContainer/MarginContainer2/VBoxContainer" unique_id=866574889]
+stream = ExtResource("4_7ise8")
+bus = &"ui"
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1576001992]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3" unique_id=1722167245]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer" unique_id=2103915490]
+custom_minimum_size = Vector2(6.25, 37.065)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4true")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer" unique_id=437763030]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 192
+theme_override_constants/margin_bottom = 15
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer/MarginContainer" unique_id=1343724156]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Founder: Serpulio [wave][rainbow](Aka 🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐🥐)[/rainbow][/wave]
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3" unique_id=1744380762]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer2" unique_id=93539453]
+custom_minimum_size = Vector2(6.25, 37.065)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, -1)
+theme_override_styles/panel = SubResource("StyleBoxTexture_4true")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer2" unique_id=907443584]
+layout_mode = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="CanvasLayer/Ui/HBoxContainer/MarginContainer3/MarginContainer2/MarginContainer" unique_id=876573059]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.06500003, 0.26, 0.026000006, 1)
+theme_override_font_sizes/font_size = 30
+text = "© 2026 Serpulio. All rights reserved."
+horizontal_alignment = 2
+
+[node name="Post" type="Control" parent="CanvasLayer" unique_id=1133563925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Post" unique_id=166547239]
+visible = false
+material = SubResource("ShaderMaterial_45dco")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=383899890]
+stream = ExtResource("6_7ise8")
+autoplay = true
+bus = &"Musik"
+parameters/looping = true
+
+[node name="ShitStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1644183620]
+stream = ExtResource("6_yduww")
+autoplay = true
+bus = &"Sfx"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=426067517]
+transform = Transform3D(0.9999619, 0.00068467855, 0.008699646, 0, 0.9969173, -0.07845927, -0.0087265475, 0.07845628, 0.99687934, -21.357271, 19.816923, 125.7728)
+
+[node name="ShitMap" parent="." unique_id=981156438 instance=ExtResource("8_4u5ml")]
+transform = Transform3D(0.9983917, -0.0014840438, -0.05667337, 0, 0.99965733, -0.026176935, 0.0566928, 0.026134834, 0.99804956, -16.90565, -7.8085713, -0.5818176)
+
+[node name="Env" type="Node3D" parent="ShitMap" unique_id=2035605863]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="ShitMap/Env" unique_id=597997838]
+environment = SubResource("Environment_ghnl7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="ShitMap/Env" unique_id=2040453248]
+transform = Transform3D(1, 0, 0, 0, 0.30901694, 0.9510564, 0, -0.9510565, 0.30901694, 0, 0, 0)
+light_energy = 0.274
+shadow_enabled = true
+
+[node name="Mountain" type="Node3D" parent="ShitMap" unique_id=1727788738]
+
+[node name="Sprite3D" type="Sprite3D" parent="ShitMap/Mountain" unique_id=2147064771]
+transform = Transform3D(-1.6021514, 0, 8.742277e-08, 0, 1.2584403, 0, -1.4006453e-07, 0, -0.99999994, 0, 66.87344, 762)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")
+
+[node name="Sprite3D7" type="Sprite3D" parent="ShitMap/Mountain" unique_id=1246899338]
+transform = Transform3D(-1.6021514, 0, 8.742277e-08, 1.4006454e-07, -5.5008176e-08, 1, 6.122415e-15, 1.2584403, 4.3711385e-08, 0, -146.10094, 0)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("10_yduww")
+
+[node name="Sprite3D2" type="Sprite3D" parent="ShitMap/Mountain" unique_id=942854108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 66.87344, -750.09814)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")
+
+[node name="Sprite3D3" type="Sprite3D" parent="ShitMap/Mountain" unique_id=1399025673]
+transform = Transform3D(-0.49999988, 0, 0.8660255, 0, 1, 0, -0.8660255, 0, -0.49999988, -654.75775, 66.87344, 383.97543)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")
+
+[node name="Sprite3D4" type="Sprite3D" parent="ShitMap/Mountain" unique_id=1833535922]
+transform = Transform3D(0.70675856, 0, -1.0727841, 0, 1.6862195, 0, 1.224142, 0, 0.61937207, 654.75775, 66.87344, -372.07358)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")
+
+[node name="Sprite3D5" type="Sprite3D" parent="ShitMap/Mountain" unique_id=421039149]
+transform = Transform3D(0.8608582, 0, 1.9485985, 0, 1.48526, 0, -1.4910495, 0, 1.1250243, -654.7577, 66.87344, -372.0737)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")
+
+[node name="Sprite3D6" type="Sprite3D" parent="ShitMap/Mountain" unique_id=800479201]
+transform = Transform3D(-0.5000001, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.5000001, 654.7577, 66.87344, 383.97556)
+pixel_size = 1.915
+double_sided = false
+texture = ExtResource("9_fjjmc")

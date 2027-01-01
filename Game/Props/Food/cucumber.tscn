@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://421uem2e1w7v"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45dco"]
+radius = 0.15
+height = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feat5"]
+albedo_color = Color(0, 0.62352943, 0.21960784, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_45dco"]
+material = SubResource("StandardMaterial3D_feat5")
+radius = 0.15
+height = 1.05
+radial_segments = 8
+rings = 4
+
+[node name="Cucumber" type="Node3D" unique_id=2058219041]
+
+[node name="Cucumber" type="RigidBody3D" parent="." unique_id=1858407498]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cucumber" unique_id=1398292306]
+shape = SubResource("CapsuleShape3D_45dco")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cucumber/CollisionShape3D" unique_id=255073888]
+mesh = SubResource("CapsuleMesh_45dco")

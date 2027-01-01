@@ -1,0 +1,66 @@
+[gd_resource type="Theme" format=3 uid="uid://bwlflpoty213m"]
+
+[ext_resource type="FontFile" uid="uid://5hw84r6lxypu" path="res://Content/Other/Font/ShareTechMono-Regular.ttf" id="1_xvnr8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3pel"]
+bg_color = Color(0.096, 0.1, 0.1, 0.5882353)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvnr8"]
+bg_color = Color(0.2, 0.2, 0.2, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.41960785, 0.41960785, 0.41960785, 0.023529412)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kikms"]
+bg_color = Color(0.5, 0.5, 0.5, 0.78431374)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_irmr7"]
+bg_color = Color(0.2, 0.2, 0.2, 0.78431374)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0, 0, 0, 0.64705884)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvih8"]
+bg_color = Color(0.09803922, 0.101960786, 0.101960786, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_detail = 1
+
+[resource]
+default_font = ExtResource("1_xvnr8")
+default_font_size = 35
+GameBackgroundPanel/base_type = &"Panel"
+GameBackgroundPanel/styles/panel = SubResource("StyleBoxFlat_j3pel")
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+MenuLabel/base_type = &"Label"
+MenuLabel/colors/font_color = Color(0.27058825, 0.19607843, 0.8509804, 1)
+Panel/styles/panel = SubResource("StyleBoxFlat_xvnr8")
+PanelInteractable/base_type = &"Panel"
+PanelInteractable/styles/panel = SubResource("StyleBoxFlat_kikms")
+PanelStatic/base_type = &"Panel"
+PanelStatic/styles/panel = SubResource("StyleBoxFlat_irmr7")
+PropertiesLabel/base_type = &"Label"
+PropertiesLabel/colors/font_color = Color(0.8509804, 0.19607843, 0.20784314, 1)
+backgroundPanel/base_type = &"Panel"
+backgroundPanel/styles/panel = SubResource("StyleBoxFlat_qvih8")

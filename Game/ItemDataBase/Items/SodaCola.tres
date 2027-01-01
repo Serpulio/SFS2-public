@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://i7gb15jbohbm"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_2x74v"]
+[ext_resource type="Script" uid="uid://msucbevjfbwd" path="res://Game/Props/Food/soda.gd" id="1_b8dtn"]
+[ext_resource type="PackedScene" uid="uid://duopvl1itu6es" path="res://Game/Props/Food/soda_cola.tscn" id="2_64v7m"]
+
+[resource]
+script = ExtResource("1_2x74v")
+name = "Cola"
+description = "Soda Cola Drink"
+model = ExtResource("2_64v7m")
+item_script = ExtResource("1_b8dtn")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

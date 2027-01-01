@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://br7hvvx82jkyo"]
+
+[ext_resource type="AudioStream" uid="uid://bcrq0ocxrq482" path="res://Core/Signals/Resourses/Random/LastDays/laser_beam_green_lp_01_cut.wav" id="1_25uii"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_rojgm"]
+[ext_resource type="Texture2D" uid="uid://hcwkbwcqldp6" path="res://Core/Signals/Resourses/Random/LastDays/Apocalipsis.png" id="2_v0cxk"]
+
+[resource]
+script = ExtResource("1_rojgm")
+name = "Security Brech"
+from = "lost planet"
+rare = 6
+price = 200
+text = "Hello? do you Hear me??"
+imeg = ExtResource("2_v0cxk")
+audio = ExtResource("1_25uii")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

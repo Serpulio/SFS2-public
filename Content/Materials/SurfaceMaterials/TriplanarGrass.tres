@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://biat88eug62p2"]
+
+[ext_resource type="Texture2D" uid="uid://cnde21pi0p1r1" path="res://Content/Materials/SurfaceSprites/Grass.png" id="1_pkry7"]
+
+[resource]
+albedo_texture = ExtResource("1_pkry7")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

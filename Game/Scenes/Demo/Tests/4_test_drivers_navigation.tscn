@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cjgehq5fqeure"]
+
+[ext_resource type="PackedScene" uid="uid://bq1lcnubkgo7g" path="res://Core/Entity/Player/Player.tscn" id="1_7w6se"]
+[ext_resource type="AudioStream" uid="uid://bx4whmdf7rgug" path="res://Content/Audio/OST/Menu/PochemyTyNeFanat.mp3" id="1_sr4pk"]
+[ext_resource type="Material" uid="uid://dckojmk6m1oj7" path="res://Content/Materials/SurfaceMaterials/TriplanarTile.tres" id="2_ef1kq"]
+[ext_resource type="Material" uid="uid://du8y7i6vvulnl" path="res://Content/Materials/SurfaceMaterials/TriplanarConcrete2.tres" id="3_8u50d"]
+[ext_resource type="PackedScene" uid="uid://1t7m5dduht0k" path="res://Core/Systems/TickSystem/Component/tick_manager.tscn" id="3_sjvtt"]
+[ext_resource type="Script" uid="uid://bphvpxgpsa8t2" path="res://Core/Systems/TickSystem/game_override/player_stats_change.gd" id="4_7fv48"]
+[ext_resource type="Material" uid="uid://b4jqyb1hurud1" path="res://Content/Materials/SurfaceMaterials/TriplanarDirt.tres" id="4_703li"]
+[ext_resource type="Material" uid="uid://76g1dcial7bu" path="res://Content/Materials/SurfaceMaterials/TriplanarBrick.tres" id="5_7name"]
+[ext_resource type="PackedScene" uid="uid://duvc8in4qqa6w" path="res://Game/Dogger/shit/shit.tscn" id="9_8u50d"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_a2nus"]
+rayleigh_color = Color(0.23486048, 0.9275778, 0.99999994, 1)
+
+[sub_resource type="Sky" id="Sky_sap4f"]
+sky_material = SubResource("PhysicalSkyMaterial_a2nus")
+
+[sub_resource type="Environment" id="Environment_pv035"]
+background_mode = 2
+background_energy_multiplier = 2.3
+sky = SubResource("Sky_sap4f")
+tonemap_mode = 3
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 0.8122544
+fog_depth_begin = 3.0
+fog_depth_end = 50.0
+volumetric_fog_density = 0.3042
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 155.54
+volumetric_fog_detail_spread = 1.0606606
+volumetric_fog_ambient_inject = 16.0
+volumetric_fog_sky_affect = 0.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_geq47"]
+load_path = "res://.godot/imported/tex_concreteWall_0009.png-5c0d730033ce9dc36e29d850334d3176.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fv48"]
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = SubResource("CompressedTexture2D_geq47")
+metallic = 0.25
+roughness = 0.6
+
+[node name="1Test" type="Node3D" unique_id=2026472481]
+
+[node name="Env" type="Node3D" parent="." unique_id=1973635008]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=1295012362]
+environment = SubResource("Environment_pv035")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=1847752267]
+transform = Transform3D(1, 0, 0, 0, -0.6691307, 0.74314475, 0, -0.7431448, -0.6691306, 0, 0, 0)
+light_color = Color(0.9454569, 0.82229626, 0.7295633, 1)
+light_energy = 1.019
+shadow_enabled = true
+
+[node name="Audio" type="Node3D" parent="." unique_id=79810818]
+
+[node name="WorldAmbient" type="Node3D" parent="Audio" unique_id=1052400896]
+
+[node name="Other" type="Node3D" parent="Audio" unique_id=877168863]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio/Other" unique_id=563556479]
+stream = ExtResource("1_sr4pk")
+volume_db = 5.0
+autoplay = true
+bus = &"Ambient"
+
+[node name="Walking" type="Node3D" parent="." unique_id=1325762526]
+
+[node name="Decorate" type="Node3D" parent="Walking" unique_id=1817672294]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking" unique_id=1200019667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(5, 0.5, 5)
+
+[node name="Ground" type="Node3D" parent="Walking" unique_id=377754252]
+
+[node name="Basement" type="CSGCombiner3D" parent="Walking/Ground" unique_id=1615287444]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=1795897976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+size = Vector3(70, 1, 70)
+material = ExtResource("2_ef1kq")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=89494689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+size = Vector3(70, 1, 70)
+material = ExtResource("3_8u50d")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=434833890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.440928, 0)
+size = Vector3(15, 1, 15)
+material = ExtResource("4_703li")
+
+[node name="Wall" type="CSGCombiner3D" parent="Walking/Ground" unique_id=2003359079]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Ground/Wall" unique_id=922216223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+size = Vector3(70, 20, 70)
+material = SubResource("StandardMaterial3D_7fv48")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Ground/Wall" unique_id=2101189973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+operation = 2
+size = Vector3(65, 20, 65)
+material = ExtResource("5_7name")
+
+[node name="GameObjects" type="Node3D" parent="." unique_id=1470204371]
+
+[node name="Props" type="Node3D" parent="GameObjects" unique_id=1308132388]
+
+[node name="Entity" type="Node3D" parent="GameObjects" unique_id=560550866]
+
+[node name="Player" parent="GameObjects/Entity" unique_id=509567977 instance=ExtResource("1_7w6se")]
+
+[node name="GameManager2" type="Node" parent="." unique_id=1420883137]
+
+[node name="TickManager" parent="GameManager2" unique_id=731469036 instance=ExtResource("3_sjvtt")]
+
+[node name="player_stats_change" type="Node" parent="GameManager2/TickManager" unique_id=1265600570]
+script = ExtResource("4_7fv48")
+
+[node name="Shit" parent="." unique_id=2110631464 instance=ExtResource("9_8u50d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0188484, -0.30126214, 4.1771746)

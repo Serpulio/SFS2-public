@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b6yg7foer5j7t"]
+
+[ext_resource type="Script" uid="uid://c0t4o38apwf4r" path="res://Game/WorldEvents/TestWroldEvents/world_event_ufo_comes.gd" id="1_vd27w"]
+
+[node name="WorldEventUfoComes" type="Node3D" unique_id=508490938]
+script = ExtResource("1_vd27w")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1834690254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.52898, -4.071473, 164.44)
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=1792236448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.72005, -4.071473, 160.06836)
+
+[node name="Node3D3" type="Node3D" parent="." unique_id=2139915425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.087257, -4.071473, 154.79245)
+
+[node name="Timer" type="Timer" parent="." unique_id=993971527]

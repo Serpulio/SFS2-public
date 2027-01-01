@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://du8y7i6vvulnl"]
+
+[ext_resource type="Texture2D" uid="uid://ddy00y4vsdn7r" path="res://Content/Materials/SurfaceSprites/Concrete2.png" id="1_qe33q"]
+
+[resource]
+albedo_texture = ExtResource("1_qe33q")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

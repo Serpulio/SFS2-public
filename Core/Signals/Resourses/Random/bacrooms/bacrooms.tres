@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://c4bm00as3748s"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_17uuy"]
+[ext_resource type="AudioStream" uid="uid://bft64l2kdjg82" path="res://Core/Signals/Resourses/Random/bacrooms/signalis.mp3" id="1_v4ork"]
+[ext_resource type="Texture2D" uid="uid://d05qj8j3jbo76" path="res://Core/Signals/Resourses/Random/bacrooms/Снимок экрана_20260421_213243.png" id="2_ha6c5"]
+
+[resource]
+script = ExtResource("1_17uuy")
+name = "backwards"
+from = "unknown"
+rare = 3
+price = 200
+text = "i lost miself"
+imeg = ExtResource("2_ha6c5")
+audio = ExtResource("1_v4ork")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

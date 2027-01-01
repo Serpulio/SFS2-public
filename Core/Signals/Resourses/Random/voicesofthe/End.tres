@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://enu7dhq7bqri"]
+
+[ext_resource type="AudioStream" uid="uid://o6c3km5t2ko1" path="res://Core/Signals/Resourses/Random/voicesofthe/fnaf-6-jumpscare-sound-effect.mp3" id="1_4f682"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_rdw8n"]
+[ext_resource type="Texture2D" uid="uid://b5bxhkb76what" path="res://Core/Signals/Resourses/Random/voicesofthe/Снимок экрана_20260421_212758.png" id="2_alowk"]
+
+[resource]
+script = ExtResource("1_rdw8n")
+name = "THE END IS NEAR"
+from = "DEATH"
+rare = 5
+text = "THE END IS NEAR"
+imeg = ExtResource("2_alowk")
+audio = ExtResource("1_4f682")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

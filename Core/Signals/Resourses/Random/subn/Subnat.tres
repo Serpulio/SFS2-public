@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://cvxobksxbymm8"]
+
+[ext_resource type="AudioStream" uid="uid://c1gd55vn1bxnu" path="res://Core/Signals/Resourses/Random/subn/reaper-leviathan-sounds-distant.mp3" id="1_g5tdv"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_g202h"]
+[ext_resource type="Texture2D" uid="uid://djch5u57dob42" path="res://Core/Signals/Resourses/Random/subn/Снимок экрана_20260421_212851.png" id="2_1n4f5"]
+
+[resource]
+script = ExtResource("1_g202h")
+name = "Levi"
+from = "PLANET 4546B"
+rare = 5
+price = 200
+text = "p92q385grh"
+imeg = ExtResource("2_1n4f5")
+audio = ExtResource("1_g5tdv")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

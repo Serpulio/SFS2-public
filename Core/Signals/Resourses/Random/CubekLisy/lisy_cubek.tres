@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://bb1dr3ttv0n22"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_i6wrd"]
+[ext_resource type="AudioStream" uid="uid://bewqmqh0uquv1" path="res://Core/Signals/Resourses/Random/CubekLisy/billi-dzhin-nasral-v-kuvshin.mp3" id="1_p3r4m"]
+[ext_resource type="Texture2D" uid="uid://cbq2mnqhp7r7b" path="res://Core/Signals/Resourses/Random/CubekLisy/Lisiy.png" id="2_iuo33"]
+
+[resource]
+script = ExtResource("1_i6wrd")
+name = "Cubek Lisy"
+from = "Planet: XK"
+rare = 10
+price = 10000
+text = "Hello FURRY TYAN go to MINER VIRUS OLE OLE OLE"
+imeg = ExtResource("2_iuo33")
+audio = ExtResource("1_p3r4m")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

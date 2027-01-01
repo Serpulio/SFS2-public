@@ -1,0 +1,122 @@
+[gd_resource type="Theme" format=3 uid="uid://p1j4qk1sna78"]
+
+[ext_resource type="FontFile" uid="uid://qk1686nebsmd" path="res://Content/Other/Theme/TOS/templeos_font.ttf" id="1_gwv5v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qskt"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_56fhp"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 4
+border_width_bottom = 2
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gwv5v"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.6666667, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t4p2"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 2
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rlclq"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6666667, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1eqvj"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ylhd"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgsv2"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ww35"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 4
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2biu"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2v58h"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvsbo"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxrsd"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+border_width_left = 8
+border_width_top = 2
+border_width_right = 8
+border_color = Color(0, 0, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5msf"]
+bg_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+
+[resource]
+default_font = ExtResource("1_gwv5v")
+default_font_size = 20
+Button/colors/font_color = Color(0, 0, 0.6666667, 1)
+Button/colors/font_hover_color = Color(0, 0, 0.6666667, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0.6666667, 0, 1)
+Button/colors/font_pressed_color = Color(0.6666667, 0, 0, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_2qskt")
+Button/styles/hover = SubResource("StyleBoxFlat_56fhp")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_gwv5v")
+Button/styles/normal = SubResource("StyleBoxFlat_6t4p2")
+Button/styles/pressed = SubResource("StyleBoxFlat_rlclq")
+Label/colors/font_color = Color(0, 0, 0.6666667, 1)
+LineEdit/styles/normal = SubResource("StyleBoxFlat_1eqvj")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_6ylhd")
+Panel/styles/panel = SubResource("StyleBoxFlat_fgsv2")
+RichTextLabel/colors/default_color = Color(0, 0, 0.6666667, 1)
+TabContainer/colors/font_hovered_color = Color(0.6666667, 0, 0, 1)
+TabContainer/colors/font_selected_color = Color(0, 0, 0.6666667, 1)
+TabContainer/colors/font_unselected_color = Color(0, 0, 0.6666667, 1)
+TabContainer/styles/panel = SubResource("StyleBoxFlat_3ww35")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_y2biu")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_2v58h")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_jvsbo")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_pxrsd")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_f5msf")

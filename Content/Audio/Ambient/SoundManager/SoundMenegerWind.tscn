@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blb6v181mvuss"]
+
+[ext_resource type="Script" uid="uid://daqsomftj7mk1" path="res://Content/Audio/Ambient/SoundManager/sound_meneger_wind.gd" id="1_jo468"]
+
+[node name="SoundMenegerWind" type="Node3D" unique_id=1880261481]
+script = ExtResource("1_jo468")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=52131090]
+volume_db = -20.0

@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://dgx8rtk1lrdes"]
+
+[ext_resource type="Texture2D" uid="uid://7nwu1hb7ekdh" path="res://Content/Materials/Sprites/GameBG/MenuBG.png" id="1_buo7v"]
+[ext_resource type="FontFile" uid="uid://5hw84r6lxypu" path="res://Content/Other/Font/ShareTechMono-Regular.ttf" id="2_2g4aw"]
+[ext_resource type="Script" uid="uid://cm6xhneubc88d" path="res://Game/Scenes/Menus/Choice_test_map/to_map_button.gd" id="3_etlmo"]
+[ext_resource type="PackedScene" uid="uid://d3pjvskayfk1u" path="res://Game/Scenes/Demo/Tests/0_test_empty.tscn" id="4_7nek0"]
+[ext_resource type="Shader" uid="uid://b11p0vtptc268" path="res://Core/Entity/Player/Shaders/ShaderCRT.gdshader" id="4_eulo7"]
+[ext_resource type="PackedScene" uid="uid://cmrnbnvrnmmki" path="res://Game/Scenes/Demo/Tests/1_test_fitst.tscn" id="5_buo7v"]
+[ext_resource type="PackedScene" uid="uid://7twmc8e6knl" path="res://Game/Scenes/Demo/Tests/2_test_game_stuff.tscn" id="6_oyygu"]
+[ext_resource type="PackedScene" uid="uid://dv4wbb8tr8l63" path="res://Game/Scenes/Demo/Tests/3_test_city.tscn" id="8_oyygu"]
+[ext_resource type="PackedScene" uid="uid://b13bbs5ob78uh" path="res://Game/Scenes/Demo/Tests/5_test_BW.tscn" id="9_6mcpt"]
+[ext_resource type="PackedScene" uid="uid://cjgehq5fqeure" path="res://Game/Scenes/Demo/Tests/4_test_drivers_navigation.tscn" id="9_rdybh"]
+[ext_resource type="AudioStream" uid="uid://d3w1yaa1csdkq" path="res://Content/Audio/COMMON/UI/wpn_moveselect.wav" id="9_xyqyq"]
+[ext_resource type="PackedScene" uid="uid://sh27u21137hk" path="res://Game/Scenes/Demo/Tests/6_test_wrld.tscn" id="10_n5ec1"]
+[ext_resource type="PackedScene" uid="uid://bh8r32dcvto0a" path="res://Game/Scenes/Demo/Tests/7_test_BigMap.tscn" id="11_25jus"]
+[ext_resource type="AudioStream" uid="uid://b5ykheiw1lk83" path="res://Content/Audio/UI/Shit/Hahahaha.mp3" id="11_buo7v"]
+[ext_resource type="AudioStream" uid="uid://d1qbvprr46ar5" path="res://Content/Audio/OST/Shit/clowns.mp3" id="11_oyygu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45dco"]
+shader = ExtResource("4_eulo7")
+shader_parameter/color_levels = 8.000000284999999
+
+[node name="Menu" type="Control" unique_id=618844105]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1565535823]
+
+[node name="BG" type="Control" parent="CanvasLayer" unique_id=1007007938]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/BG" unique_id=1105852934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_buo7v")
+expand_mode = 1
+
+[node name="Ui" type="Control" parent="CanvasLayer" unique_id=118980895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="CanvasLayer/Ui" unique_id=1685353897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1159844397]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_top = 67
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Ui/HBoxContainer/Header" unique_id=1564684016]
+layout_mode = 2
+theme_type_variation = &"backgroundPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/Header" unique_id=1932575932]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="CanvasLayer/Ui/HBoxContainer/Header/MarginContainer" unique_id=1299001933]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"MenuLabel"
+theme_override_font_sizes/font_size = 150
+text = "Debug Test Levels"
+horizontal_alignment = 1
+
+[node name="Buttons" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer" unique_id=1110395763]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/Buttons" unique_id=1838782510]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer" unique_id=1853717359]
+layout_mode = 2
+theme_type_variation = &"backgroundPanel"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer" unique_id=1850542756]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="ScrollContainer" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2" unique_id=1923650288]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer" unique_id=1976622971]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Test_0" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1440825325]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "0_empty"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("4_7nek0")
+
+[node name="Test_1" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1699377295]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "1_stuff"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("5_buo7v")
+
+[node name="Test_2" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1359330925]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "2_Night"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("6_oyygu")
+
+[node name="Test_3" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=579257132]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "3_City"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("8_oyygu")
+
+[node name="Test_4" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1168606068]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "4_Navig
+"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("9_rdybh")
+
+[node name="Test_5" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=554718807]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "5_BW
+"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("9_6mcpt")
+
+[node name="Test_6" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1038658587]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "6_none
+"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("10_n5ec1")
+
+[node name="Test_7" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=2033323556]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "7_none
+"
+script = ExtResource("3_etlmo")
+select_map = ExtResource("11_25jus")
+
+[node name="Test_8" type="Button" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1078076566]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2g4aw")
+text = "8_none
+"
+script = ExtResource("3_etlmo")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Ui/HBoxContainer/Buttons/MarginContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=866574889]
+stream = ExtResource("9_xyqyq")
+bus = &"ui"
+
+[node name="Post" type="Control" parent="CanvasLayer" unique_id=1133563925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Post" unique_id=166547239]
+visible = false
+material = SubResource("ShaderMaterial_45dco")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=383899890]
+stream = ExtResource("11_oyygu")
+autoplay = true
+bus = &"Musik"
+
+[node name="ShitPlayer" type="AudioStreamPlayer" parent="." unique_id=1910688942]
+stream = ExtResource("11_buo7v")
+autoplay = true
+bus = &"Sfx"

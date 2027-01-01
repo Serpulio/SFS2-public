@@ -1,0 +1,16 @@
+
+=================================================
+			WorldEvents prot
+=================================================
+
+(Node): WorldEvents <---------------------------|
+	|																							|
+	|---> WorldEvent -> Some Script								|
+	|---> WorldEvent -> Some Script  							|
+	|---> WorldEvent -> Some Script  							|
+																								|
+																								|
+WorldEventManager (Global) -> signal -> -> -> ->|
+	/\
+	| 
+	 \<- <- <- GameManager (toggle)

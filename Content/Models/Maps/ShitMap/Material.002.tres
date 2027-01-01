@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2mgxxq1b2x8t"]
+
+[ext_resource type="Texture2D" uid="uid://cnde21pi0p1r1" path="res://Content/Materials/SurfaceSprites/Grass.png" id="1_r0jxj"]
+
+[resource]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_r0jxj")
+metallic_specular = 0.0
+roughness = 0.0
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

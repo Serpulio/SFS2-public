@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://c1uc1r7gsvi6m"]
+
+[ext_resource type="PackedScene" uid="uid://c8nfi0cvpyy5o" path="res://Core/Entity/Player/UICompanents/Spawn/spawn_prop_instance.tscn" id="2_k27ng"]
+[ext_resource type="Script" uid="uid://cbk6a0s4fjl4g" path="res://Core/Entity/Player/UICompanents/Spawn/spawn_grid_container.gd" id="2_t1aie"]
+
+[node name="Spawn" type="Control" unique_id=597853259]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1959436293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 125
+theme_override_constants/margin_top = 125
+theme_override_constants/margin_right = 125
+theme_override_constants/margin_bottom = 125
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=264469941]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer" unique_id=1748891024]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpawnGridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/ScrollContainer" unique_id=1737913318]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 4
+script = ExtResource("2_t1aie")
+
+[node name="SpawnPropInstance" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=1725364613 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance2" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=90087817 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance3" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=1582354401 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance4" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=225974680 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance5" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=454290155 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance6" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=1162959772 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance7" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=1581957097 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="SpawnPropInstance8" parent="MarginContainer/HBoxContainer/ScrollContainer/SpawnGridContainer" unique_id=1993595842 instance=ExtResource("2_k27ng")]
+layout_mode = 2
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/HBoxContainer" unique_id=192532090]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CheatVBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ScrollContainer2" unique_id=713891793]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=844249071]
+layout_mode = 2
+text = "Some"
+
+[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1240471949]
+layout_mode = 2
+text = "Some"
+
+[node name="Button3" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=393868207]
+layout_mode = 2
+text = "Some"
+
+[node name="Button4" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1210194908]
+layout_mode = 2
+text = "Some"
+
+[node name="Button5" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1926393279]
+layout_mode = 2
+text = "Some"
+
+[node name="Button6" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1628131062]
+layout_mode = 2
+text = "Some"
+
+[node name="Button7" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=51699591]
+layout_mode = 2
+text = "Some"
+
+[node name="Button8" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=15044199]
+layout_mode = 2
+text = "Some"
+
+[node name="Button9" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1448862037]
+layout_mode = 2
+text = "Some"
+
+[node name="Button10" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=72141763]
+layout_mode = 2
+text = "Some"
+
+[node name="Button11" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1703541837]
+layout_mode = 2
+text = "Some"
+
+[node name="Button12" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=590057194]
+layout_mode = 2
+text = "Some"
+
+[node name="Button13" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=923454979]
+layout_mode = 2
+text = "Some"
+
+[node name="Button14" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=21213946]
+layout_mode = 2
+text = "Some"
+
+[node name="Button15" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1980495742]
+layout_mode = 2
+text = "Some"
+
+[node name="Button16" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=307764478]
+layout_mode = 2
+text = "Some"
+
+[node name="Button17" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=844031552]
+layout_mode = 2
+text = "Some"
+
+[node name="Button18" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=948805540]
+layout_mode = 2
+text = "Some"
+
+[node name="Button19" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1068683561]
+layout_mode = 2
+text = "Some"
+
+[node name="Button20" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=280576920]
+layout_mode = 2
+text = "Some"
+
+[node name="Button21" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=763229408]
+layout_mode = 2
+text = "Some"
+
+[node name="Button22" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=390663880]
+layout_mode = 2
+text = "Some"
+
+[node name="Button23" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1422072355]
+layout_mode = 2
+text = "Some"
+
+[node name="Button24" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=2003287359]
+layout_mode = 2
+text = "Some"
+
+[node name="Button25" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1739493141]
+layout_mode = 2
+text = "Some"
+
+[node name="Button26" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=289003923]
+layout_mode = 2
+text = "Some"
+
+[node name="Button27" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=835373889]
+layout_mode = 2
+text = "Some"
+
+[node name="Button28" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=654187372]
+layout_mode = 2
+text = "Some"
+
+[node name="Button29" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=853410081]
+layout_mode = 2
+text = "Some"
+
+[node name="Button30" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=266878136]
+layout_mode = 2
+text = "Some"
+
+[node name="Button31" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1503666097]
+layout_mode = 2
+text = "Some"
+
+[node name="Button32" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1833583295]
+layout_mode = 2
+text = "Some"
+
+[node name="Button33" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1653429798]
+layout_mode = 2
+text = "Some"
+
+[node name="Button34" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=389982355]
+layout_mode = 2
+text = "Some"
+
+[node name="Button35" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=702051964]
+layout_mode = 2
+text = "Some"
+
+[node name="Button36" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=248086274]
+layout_mode = 2
+text = "Some"
+
+[node name="Button37" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1599360482]
+layout_mode = 2
+text = "Some"
+
+[node name="Button38" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1115582154]
+layout_mode = 2
+text = "Some"
+
+[node name="Button39" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=319932481]
+layout_mode = 2
+text = "Some"
+
+[node name="Button40" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=183579697]
+layout_mode = 2
+text = "Some"
+
+[node name="Button41" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=133688467]
+layout_mode = 2
+text = "Some"
+
+[node name="Button42" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1524746465]
+layout_mode = 2
+text = "Some"
+
+[node name="Button43" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1523949680]
+layout_mode = 2
+text = "Some"
+
+[node name="Button44" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1384663168]
+layout_mode = 2
+text = "Some"
+
+[node name="Button45" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=710623809]
+layout_mode = 2
+text = "Some"
+
+[node name="Button46" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=2009224822]
+layout_mode = 2
+text = "Some"
+
+[node name="Button47" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1152143647]
+layout_mode = 2
+text = "Some"
+
+[node name="Button48" type="Button" parent="MarginContainer/HBoxContainer/ScrollContainer2/CheatVBoxContainer" unique_id=1315131958]
+layout_mode = 2
+text = "Some"

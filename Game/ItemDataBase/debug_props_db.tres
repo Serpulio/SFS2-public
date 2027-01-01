@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDataBase" format=3 uid="uid://d21ay1ybmu672"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_2ix7a"]
+[ext_resource type="Resource" uid="uid://b8nxlsqtjel4d" path="res://Game/ItemDataBase/Items/Apple.tres" id="2_hucbi"]
+[ext_resource type="Script" uid="uid://budneq8w8b0gu" path="res://Core/ItemData/ItemResources/ItemDataBase.gd" id="2_tahv6"]
+[ext_resource type="Resource" uid="uid://nitb035mbnq8" path="res://Game/ItemDataBase/Items/Marsianin.tres" id="3_ldx55"]
+[ext_resource type="Resource" uid="uid://c3x3hcihais23" path="res://Game/ItemDataBase/Items/TestItem.tres" id="4_rndtd"]
+[ext_resource type="Resource" uid="uid://cniyv243bsi2i" path="res://Game/ItemDataBase/Items/Cucumber.tres" id="5_ldx55"]
+[ext_resource type="Resource" uid="uid://bau07b47l5ujx" path="res://Game/ItemDataBase/Items/Disk.tres" id="6_rndtd"]
+[ext_resource type="Resource" uid="uid://i7gb15jbohbm" path="res://Game/ItemDataBase/Items/SodaCola.tres" id="7_kc0wx"]
+[ext_resource type="Resource" uid="uid://c8pe7nf2qkow7" path="res://Game/ItemDataBase/Items/Microwave.tres" id="9_6bskg"]
+
+[resource]
+script = ExtResource("2_tahv6")
+ItemData = Array[ExtResource("1_2ix7a")]([ExtResource("2_hucbi"), ExtResource("3_ldx55"), ExtResource("4_rndtd"), ExtResource("5_ldx55"), ExtResource("6_rndtd"), ExtResource("7_kc0wx"), ExtResource("9_6bskg")])
+metadata/_custom_type_script = "uid://budneq8w8b0gu"

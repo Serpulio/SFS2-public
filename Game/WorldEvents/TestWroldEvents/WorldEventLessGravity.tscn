@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://t78wred6ffxd"]
+
+[ext_resource type="Script" uid="uid://bf0xgopcc4jbb" path="res://Game/WorldEvents/TestWroldEvents/world_event_less_gravity.gd" id="1_m14op"]
+
+[node name="WorldEventLessGravity" type="Node3D" unique_id=913581764]
+script = ExtResource("1_m14op")
+
+[node name="Timer" type="Timer" parent="." unique_id=1874418215]
+wait_time = 10.0
+autostart = true

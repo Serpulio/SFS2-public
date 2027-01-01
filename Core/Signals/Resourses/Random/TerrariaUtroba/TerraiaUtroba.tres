@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://bx18wfo86qvin"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_oxxvm"]
+[ext_resource type="AudioStream" uid="uid://6hbauvxpewh0" path="res://Core/Signals/Resourses/Random/TerrariaUtroba/TerrariaUtroba.wav.wav" id="1_tssms"]
+[ext_resource type="Texture2D" uid="uid://kbq7faspuiou" path="res://Core/Signals/Resourses/Random/TerrariaUtroba/Снимок экрана_20260421_053543.png" id="2_480lm"]
+
+[resource]
+script = ExtResource("1_oxxvm")
+name = "Utroba"
+from = "ctulhu"
+rare = 5
+price = 500
+text = "we got something UROBA &&&& HEEEL HELLLP"
+imeg = ExtResource("2_480lm")
+audio = ExtResource("1_tssms")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

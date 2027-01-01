@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bau07b47l5ujx"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_futb8"]
+[ext_resource type="PackedScene" uid="uid://bllwr1fstqw60" path="res://Game/Props/Test/disk.tscn" id="1_jbbq7"]
+
+[resource]
+script = ExtResource("1_futb8")
+name = "Disk"
+description = "Object"
+model = ExtResource("1_jbbq7")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

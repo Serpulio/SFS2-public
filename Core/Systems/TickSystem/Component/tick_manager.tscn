@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://1t7m5dduht0k"]
+
+[ext_resource type="Script" uid="uid://c1trcgwa7qkj4" path="res://Core/Systems/TickSystem/Component/tick_manager.gd" id="1_ssuri"]
+
+[node name="TickManager" type="Node" unique_id=731469036]
+script = ExtResource("1_ssuri")
+
+[node name="MediumTick" type="Timer" parent="." unique_id=645310319]
+wait_time = 15.0
+autostart = true
+
+[node name="LongTick" type="Timer" parent="." unique_id=1456888134]
+wait_time = 30.0
+autostart = true
+
+[node name="FastTick" type="Timer" parent="." unique_id=569337802]
+wait_time = 5.0
+autostart = true

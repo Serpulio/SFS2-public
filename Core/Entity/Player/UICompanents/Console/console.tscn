@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bfhox5reta1u"]
+
+[ext_resource type="Script" uid="uid://bjmi2ia7v4eex" path="res://Core/Entity/Player/UICompanents/Console/console.gd" id="1_dhw7g"]
+[ext_resource type="PackedScene" uid="uid://ev6k3sbgy3nw" path="res://Core/Entity/Player/UICompanents/Console/comekrill.tscn" id="2_m3x1m"]
+
+[node name="Console" type="Control" unique_id=1891307242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1974623651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="Console" type="VBoxContainer" parent="MarginContainer" unique_id=1282454333]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+layout_direction = 2
+mouse_filter = 2
+alignment = 2
+script = ExtResource("1_dhw7g")
+
+[node name="PrintConsolePanel" parent="MarginContainer/Console" unique_id=1730814859 instance=ExtResource("2_m3x1m")]
+layout_mode = 2
+
+[node name="PrintConsolePanel2" parent="MarginContainer/Console" unique_id=310350723 instance=ExtResource("2_m3x1m")]
+layout_mode = 2

@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://gsmses7k2g20"]
+
+[ext_resource type="Script" uid="uid://x454um6uu2l6" path="res://Game/Scenes/Demo/CompFromSFS/Moduls/ModuleShowSignalData/ModuleShowSignalData.gd" id="1_30rxl"]
+[ext_resource type="PackedScene" uid="uid://bo72bcib3s3oc" path="res://Game/Scenes/Demo/CompFromSFS/BaseComp.gltf" id="1_qrrm6"]
+[ext_resource type="Shader" uid="uid://co6vgyamc3prp" path="res://Game/Scenes/Demo/CompFromSFS/Moduls/ModuleShowSignalData/SignalPlayShader.gdshader" id="3_408lb"]
+[ext_resource type="Shader" uid="uid://db0b42a5x127w" path="res://Game/Scenes/Demo/CompFromSFS/MonirotShader.gdshader" id="4_b8r4h"]
+[ext_resource type="PackedScene" uid="uid://brois0njjtrng" path="res://Game/Scenes/Demo/CompFromSFS/InputSystem/Button/CompButtun.tscn" id="4_qer7u"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2p5g6"]
+viewport_path = NodePath("Gui/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p5g6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7l8rh"]
+shader = ExtResource("3_408lb")
+shader_parameter/cutoff = 1.0
+shader_parameter/time = 0.16
+shader_parameter/fractal_bw = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x8uk1"]
+shader = ExtResource("4_b8r4h")
+shader_parameter/brightness = 2.0
+shader_parameter/contrast = 1.10800005263
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.0
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.21200001007
+shader_parameter/scanline_strength = 1.2450000591375
+shader_parameter/scanline_density = 1.56000005035
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.1050000524875
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 5.0000002375
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.60000002384186
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.070000003325
+
+[node name="ModuleShowSignalData" type="Node3D" unique_id=1701021349 groups=["isActive"]]
+script = ExtResource("1_30rxl")
+
+[node name="BaseComp" parent="." unique_id=11780635 instance=ExtResource("1_qrrm6")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Gui" type="Node3D" parent="." unique_id=321902835]
+
+[node name="Sprite3D" type="Sprite3D" parent="Gui" unique_id=1488256178]
+transform = Transform3D(0.00073207397, -1.3748409e-05, 0.05990191, -0.00045520967, 0.07243268, 1.5578793e-05, -0.06887369, -0.00047887844, 0.00063660793, -0.47753426, 1.4073801, 0)
+extra_cull_margin = 54.85
+visibility_range_end = 35.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+shaded = true
+double_sided = false
+texture_filter = 0
+texture = SubResource("ViewportTexture_2p5g6")
+region_rect = Rect2(0, -18.39, 120, 80)
+
+[node name="SubViewport" type="SubViewport" parent="Gui" unique_id=1953803852]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="Gui/SubViewport" unique_id=144300415]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="Gui/SubViewport/Control" unique_id=342666877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MainUi" type="HBoxContainer" parent="Gui/SubViewport/Control" unique_id=249051705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Left" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi" unique_id=1620407404]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="Panel" parent="Gui/SubViewport/Control/MainUi/Left" unique_id=1524959769]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="VBoxLeft" type="VBoxContainer" parent="Gui/SubViewport/Control/MainUi/Left/Panel" unique_id=927543183]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Right" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi" unique_id=1778520388]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="Panel" parent="Gui/SubViewport/Control/MainUi/Right" unique_id=180515857]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="VBoxRight" type="VBoxContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel" unique_id=685618388]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainetRightUp" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight" unique_id=577490503]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainetRightUp" unique_id=302358542]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainetRightUp/Panel" unique_id=436211137]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="TextureRect" type="TextureRect" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainetRightUp/Panel/MarginContainer" unique_id=1927117128]
+material = SubResource("ShaderMaterial_7l8rh")
+layout_mode = 2
+expand_mode = 1
+
+[node name="MarginContainerRightDown" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight" unique_id=1713579618]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainerRightDown" unique_id=250053400]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainerRightDown/Panel" unique_id=765356842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainerRightDown/Panel/MarginContainer" unique_id=702907596]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainerRightDown/Panel/MarginContainer/VBoxContainer" unique_id=702346730]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Signal Text"
+
+[node name="SignalText" type="Label" parent="Gui/SubViewport/Control/MainUi/Right/Panel/VBoxRight/MarginContainerRightDown/Panel/MarginContainer/VBoxContainer" unique_id=732254510]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "someth in the way "
+autowrap_mode = 3
+
+[node name="View" type="Control" parent="Gui/SubViewport" unique_id=2101627382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Gui/SubViewport/View" unique_id=2143382111]
+material = SubResource("ShaderMaterial_x8uk1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Audio" type="Node3D" parent="." unique_id=2931283]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=760165033]
+
+[node name="Buttons" type="Node3D" parent="." unique_id=449524986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21082026, 0.055398107, 0)
+
+[node name="CompButtun" parent="Buttons" unique_id=63786948 node_paths=PackedStringArray("control_target") instance=ExtResource("4_qer7u")]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -0.99999994, 4.371139e-08, 1.9106855e-15, 0, 0.75663644, 0.318528)
+control_target = NodePath("../..")
+action = "sell_signal"
+action_name = "Sell"
+
+[node name="CompButtun2" parent="Buttons" unique_id=2024523762 node_paths=PackedStringArray("control_target") instance=ExtResource("4_qer7u")]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -0.99999994, 4.371139e-08, 1.9106855e-15, 0, 0.75663644, 0.004783064)
+control_target = NodePath("../..")
+action = "delete_signal"
+action_name = "Delete"
+
+[node name="CompButtun3" parent="Buttons" unique_id=504963492 node_paths=PackedStringArray("control_target") instance=ExtResource("4_qer7u")]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -0.99999994, 4.371139e-08, 1.9106855e-15, 0, 0.75663644, -0.33011785)
+control_target = NodePath("../..")
+action = "play_signal"
+action_name = "Play"

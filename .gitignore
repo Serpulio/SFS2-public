@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+
+.godot/
+.import/
+
+BUILD/
+build/
+exports/
+export/
+
+*.zip
+*.exe

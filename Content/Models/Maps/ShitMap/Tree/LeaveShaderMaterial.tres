@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vcp8fpjxpp"]
+
+[ext_resource type="Texture2D" uid="uid://casvkqu3nb3yj" path="res://Content/Models/Maps/ShitMap/Tree/Leavs-LeavsA.png" id="1_00wtw"]
+[ext_resource type="Shader" uid="uid://drfkeociyel8k" path="res://Content/Models/Maps/ShitMap/Tree/leave.gdshader" id="2_bjxoe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_00wtw"]
+render_priority = 0
+shader = ExtResource("2_bjxoe")
+shader_parameter/texture_albedo = ExtResource("1_00wtw")
+shader_parameter/alpha_scissor_threshold = 0.5970000283575
+shader_parameter/sway_speed = 8.0
+shader_parameter/sway_strength = 1.0
+
+[resource]
+render_priority = 2
+next_pass = SubResource("ShaderMaterial_00wtw")
+transparency = 2
+alpha_scissor_threshold = 1.0
+alpha_antialiasing_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("1_00wtw")

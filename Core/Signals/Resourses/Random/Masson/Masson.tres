@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://647xls1sfutc"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_47e83"]
+[ext_resource type="AudioStream" uid="uid://bi8wolc55mcdr" path="res://Core/Signals/Resourses/Random/Masson/illuminati-confirmed-sound-effect_qRZl1r2.mp3" id="1_x5n3t"]
+[ext_resource type="Texture2D" uid="uid://car3g61d5c74i" path="res://Core/Signals/Resourses/Random/Masson/Снимок экрана_20260421_212425.png" id="2_433xb"]
+
+[resource]
+script = ExtResource("1_47e83")
+name = "god eye"
+from = "MASON"
+text = "we see you"
+imeg = ExtResource("2_433xb")
+audio = ExtResource("1_x5n3t")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

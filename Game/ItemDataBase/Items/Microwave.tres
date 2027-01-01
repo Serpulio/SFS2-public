@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c8pe7nf2qkow7"]
+
+[ext_resource type="PackedScene" uid="uid://bbpve7ouyjvx2" path="res://Game/Props/Test/microwave.tscn" id="1_n66q2"]
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="2_2smd1"]
+
+[resource]
+script = ExtResource("2_2smd1")
+name = "Microwave"
+description = "Microwaving"
+model = ExtResource("1_n66q2")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

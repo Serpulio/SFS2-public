@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dckojmk6m1oj7"]
+
+[ext_resource type="Texture2D" uid="uid://dss2lr831a4fr" path="res://Content/Materials/SurfaceSprites/Tile.png" id="1_3ype3"]
+
+[resource]
+albedo_texture = ExtResource("1_3ype3")
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true

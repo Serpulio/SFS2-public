@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://bq1lcnubkgo7g"]
+
+[ext_resource type="Script" uid="uid://qk4r4s6y4mff" path="res://Core/Entity/Player/Components/player.gd" id="1_6tuf7"]
+[ext_resource type="Script" uid="uid://b4rjhcpfcxam1" path="res://Core/Entity/Player/Components/camera_3d.gd" id="2_8v4cj"]
+[ext_resource type="Script" uid="uid://ckfwlamckqulr" path="res://Core/Entity/Player/Components/ray_cast_3d.gd" id="3_nk7bh"]
+[ext_resource type="Script" uid="uid://m1el83bjj3y3" path="res://Core/Entity/Player/Components/flash_light.gd" id="4_1yd1f"]
+[ext_resource type="Script" uid="uid://os7f0airwgye" path="res://Core/Entity/Player/Components/ui_manager.gd" id="5_8v4cj"]
+[ext_resource type="PackedScene" uid="uid://ciwpw3fdquiqd" path="res://Core/Entity/Player/UICompanents/interface.tscn" id="6_8v4cj"]
+[ext_resource type="PackedScene" uid="uid://bfhox5reta1u" path="res://Core/Entity/Player/UICompanents/Console/console.tscn" id="7_6tuf7"]
+[ext_resource type="PackedScene" uid="uid://cq6kyiwgb4snd" path="res://Core/Entity/Player/UICompanents/pouse.tscn" id="7_8v4cj"]
+[ext_resource type="PackedScene" uid="uid://c1uc1r7gsvi6m" path="res://Core/Entity/Player/UICompanents/Spawn/spawn.tscn" id="8_1e07b"]
+[ext_resource type="Shader" uid="uid://b11p0vtptc268" path="res://Core/Entity/Player/Shaders/ShaderCRT.gdshader" id="8_4kccu"]
+[ext_resource type="Shader" uid="uid://c1id6hiry2qu7" path="res://Core/Entity/Player/Shaders/Dither.gdshader" id="9_2j1g1"]
+[ext_resource type="Script" uid="uid://ch4okefk5v20i" path="res://Core/Entity/Player/Components/footstep.gd" id="10_i2hcm"]
+[ext_resource type="PackedScene" uid="uid://d0xodgbajmuir" path="res://Core/Entity/Player/UICompanents/ps_fx.tscn" id="11_nk7bh"]
+[ext_resource type="AudioStream" uid="uid://bsoj8x44y3uxe" path="res://Content/Audio/Ambient/Ambiance/wind_light02_loop.wav" id="13_1yd1f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ic0o1"]
+radius = 0.22021484
+height = 1.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ida2n"]
+shader = ExtResource("8_4kccu")
+shader_parameter/color_levels = 16.000000665
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vfawd"]
+shader = ExtResource("9_2j1g1")
+shader_parameter/dither_size = 2.0000000475
+shader_parameter/color_depth = 8.0
+shader_parameter/radius = 0.5
+shader_parameter/smoothness = 0.1
+
+[sub_resource type="Animation" id="Animation_t2pw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.68058825, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.68058825]
+}
+
+[sub_resource type="Animation" id="Animation_dwlxe"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(2.000001, 0.50000006, 1),
+"update": 0,
+"values": [Vector3(0, 0.68058825, 0), Vector3(0, 0.65, 0), Vector3(0, 0.68058825, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation:z")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_n7ftq"]
+resource_name = "walk"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:rotation:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(2.0000021, 0.5, 2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.05, 0.0, -0.05, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(2.0000021, 0.5, 2, 0.5, 1),
+"update": 0,
+"values": [0.68058825, 0.65, 0.68058825, 0.65, 0.68058825]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Footstep")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_walk"
+}, {
+"args": [],
+"method": &"play_walk"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n7ftq"]
+_data = {
+&"RESET": SubResource("Animation_t2pw6"),
+&"idle": SubResource("Animation_dwlxe"),
+&"walk": SubResource("Animation_n7ftq")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=509567977 groups=["player"]]
+script = ExtResource("1_6tuf7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=119336274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.119140625, 0)
+shape = SubResource("CapsuleShape3D_ic0o1")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1851200880]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1246664053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68058825, 0)
+fov = 81.0
+script = ExtResource("2_8v4cj")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1209652687]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -20, 0)
+script = ExtResource("3_nk7bh")
+
+[node name="TargetMarker" type="Node3D" parent="Camera3D/RayCast3D" unique_id=1405298832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 2.3841858e-07)
+
+[node name="FlashLight" type="SpotLight3D" parent="Camera3D" unique_id=166978331]
+transform = Transform3D(1, 0, 0, 0, 0.99087065, -0.13481636, 0, 0.13481636, 0.99087065, 0, 0.20928013, 0)
+top_level = true
+shadow_enabled = true
+shadow_blur = 2.0
+spot_range = 300.0
+spot_angle = 42.0
+spot_angle_attenuation = 1.7838124
+script = ExtResource("4_1yd1f")
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=722380177]
+process_mode = 3
+script = ExtResource("5_8v4cj")
+
+[node name="Interface" parent="ui" unique_id=2065497607 instance=ExtResource("6_8v4cj")]
+
+[node name="Pouse" parent="ui" unique_id=2041448902 instance=ExtResource("7_8v4cj")]
+visible = false
+
+[node name="Spawn" parent="ui" unique_id=597853259 instance=ExtResource("8_1e07b")]
+visible = false
+
+[node name="Console" parent="ui" unique_id=1891307242 instance=ExtResource("7_6tuf7")]
+
+[node name="POST_PROCESS" type="CanvasLayer" parent="." unique_id=954552556]
+
+[node name="Dithers" type="Control" parent="POST_PROCESS" unique_id=1825474101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SmoothDither" type="ColorRect" parent="POST_PROCESS/Dithers" unique_id=696525717]
+visible = false
+material = SubResource("ShaderMaterial_ida2n")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PixelDither" type="ColorRect" parent="POST_PROCESS/Dithers" unique_id=353696362]
+visible = false
+material = SubResource("ShaderMaterial_vfawd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PsFx" parent="POST_PROCESS" unique_id=1563385344 instance=ExtResource("11_nk7bh")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1744672744]
+libraries/ = SubResource("AnimationLibrary_n7ftq")
+
+[node name="Footstep" type="AudioStreamPlayer3D" parent="." unique_id=1023426322]
+volume_db = 15.0
+bus = &"Sfx"
+script = ExtResource("10_i2hcm")
+
+[node name="NoclipWind" type="AudioStreamPlayer" parent="." unique_id=1446839184]
+stream = ExtResource("13_1yd1f")
+bus = &"Sfx"
+
+[connection signal="change_flashlight" from="." to="Camera3D/FlashLight" method="_on_player_change_flashlight"]
+[connection signal="grab_node" from="." to="Camera3D/RayCast3D" method="raycast_check"]
+[connection signal="interact_node" from="." to="Camera3D/RayCast3D" method="raycast_interact"]

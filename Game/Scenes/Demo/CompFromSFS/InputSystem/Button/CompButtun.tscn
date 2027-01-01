@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://brois0njjtrng"]
+
+[ext_resource type="Script" uid="uid://cesbeh8xchq2b" path="res://Game/Scenes/Demo/CompFromSFS/InputSystem/Button/Compbuttun.gd" id="1_k2ukw"]
+[ext_resource type="AudioStream" uid="uid://brqhjv8nypc71" path="res://Content/Audio/COMMON/UI/wpn_select.wav" id="2_e2yig"]
+[ext_resource type="Script" uid="uid://21m2ea48jrqh" path="res://Game/Scenes/Demo/CompFromSFS/InputSystem/Button/csg_box_3d.gd" id="3_sdurv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7dht5"]
+albedo_color = Color(0.27022192, 0.27022192, 0.2702219, 1)
+metallic = 0.58
+roughness = 0.57
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sk31"]
+albedo_color = Color(0.4812734, 1.0709092e-06, 3.6098064e-07, 1)
+metallic = 0.44
+metallic_specular = 0.6
+
+[sub_resource type="Animation" id="Animation_1sk31"]
+resource_name = "OnClick"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CSGCylinder3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [Vector3(0, 5.1666227e-09, 0.015801452), Vector3(0, 0, 0.006), Vector3(0, 5.1666227e-09, 0.015801452)]
+}
+
+[sub_resource type="Animation" id="Animation_cgxsv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CSGCylinder3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 5.1666227e-09, 0.015801452)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eibtu"]
+_data = {
+&"OnClick": SubResource("Animation_1sk31"),
+&"RESET": SubResource("Animation_cgxsv")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2ukw"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2yig"]
+material = SubResource("StandardMaterial3D_k2ukw")
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="Curve" id="Curve_3j3j4"]
+_data = [Vector2(0, 0), 0.0, 7.6714025, 0, 0, Vector2(0.09133508, 0.8022622), 3.969123, 3.969123, 0, 0, Vector2(1, 0), -0.5317488, 0.0, 0, 0]
+point_count = 3
+
+[node name="CompButtun" type="Node3D" unique_id=63786948 groups=["Interacteble"]]
+script = ExtResource("1_k2ukw")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=162714088]
+stream = ExtResource("2_e2yig")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=248557422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.010636719)
+use_collision = true
+size = Vector3(0.184, 0.184, 0.039273437)
+material = SubResource("StandardMaterial3D_7dht5")
+script = ExtResource("3_sdurv")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1518069849]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5.1666227e-09, 0.015801452)
+radius = 0.061523438
+height = 0.018737793
+material = SubResource("StandardMaterial3D_1sk31")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1838367974]
+libraries/ = SubResource("AnimationLibrary_eibtu")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1116944844]
+transform = Transform3D(0.18, 0, 0, 0, -7.86805e-09, -0.18, 0, 0.18, -7.86805e-09, 0, -0.093538254, -0.00914843)
+text = "string"
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=58980413]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2129405e-09, 0, 0.007992357)
+emitting = false
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_e2yig")
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.5
+radial_accel_min = 2.0
+radial_accel_max = 2.0
+damping_min = 1.0
+damping_max = 2.0
+scale_amount_curve = SubResource("Curve_3j3j4")

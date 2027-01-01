@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://d1ar00a3r1w07"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_fxpn3"]
+[ext_resource type="AudioStream" uid="uid://bub5aujuu0lcc" path="res://Content/Audio/COMMON/Debug/error.wav" id="1_tekdk"]
+
+[sub_resource type="Resource" id="Resource_bimxo"]
+metadata/__load_path__ = "res://BUILD/Bg/images.jpg"
+
+[resource]
+script = ExtResource("1_fxpn3")
+name = "HelloWorld"
+from = "Saturn"
+rare = 1
+price = 1000
+text = "Hello i from mars 318410112-84y91r39pu"
+imeg = SubResource("Resource_bimxo")
+audio = ExtResource("1_tekdk")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

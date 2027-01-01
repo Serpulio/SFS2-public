@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqqxfao2qclc5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_45dco"]
+radius = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a66j"]
+albedo_color = Color(1, 0.32941177, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kvwjf"]
+material = SubResource("StandardMaterial3D_6a66j")
+radius = 2.0
+height = 4.0
+
+[node name="Node3D" type="Node3D" unique_id=1460842089]
+
+[node name="Apple" type="RigidBody3D" parent="." unique_id=297460325]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Apple" unique_id=525192965]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+shape = SubResource("SphereShape3D_45dco")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Apple/CollisionShape3D" unique_id=1402173468]
+mesh = SubResource("SphereMesh_kvwjf")

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://d0xodgbajmuir"]
+
+[ext_resource type="Script" uid="uid://crns2srbo4hs6" path="res://Core/Entity/Player/UICompanents/ps_fx.gd" id="1_21tsv"]
+
+[sub_resource type="Gradient" id="Gradient_8v4cj"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6a66j"]
+gradient = SubResource("Gradient_8v4cj")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[sub_resource type="Gradient" id="Gradient_nk7bh"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.08484838, 0.3056276, 0.695238, 1)
+colors = PackedColorArray(0, 0.050980393, 0.050980393, 0, 0.13116291, 0.029972183, 0.029951243, 0.2478505, 0.2999461, 0.0071879243, 0.007146021, 0.5329901, 0.546415, 0.00154905, 0.0015153774, 0.72959214, 0.9656984, 8.543208e-06, 1.92523e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1yd1f"]
+gradient = SubResource("Gradient_nk7bh")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[node name="PsFx" type="Control" unique_id=1563385344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_21tsv")
+
+[node name="Tired" type="TextureRect" parent="." unique_id=2063900994]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_6a66j")
+
+[node name="Health" type="TextureRect" parent="." unique_id=473818238]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_1yd1f")

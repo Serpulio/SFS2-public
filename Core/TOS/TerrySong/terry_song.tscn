@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://170g7hm306px"]
+
+[ext_resource type="Script" uid="uid://8o2uvfpro2q2" path="res://Core/TOS/TerrySong/terry_song.gd" id="1_868er"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_qu3df"]
+
+[node name="TerrySong" type="AudioStreamPlayer3D" unique_id=1252597686]
+stream = SubResource("AudioStreamGenerator_qu3df")
+unit_size = 1000.0
+script = ExtResource("1_868er")

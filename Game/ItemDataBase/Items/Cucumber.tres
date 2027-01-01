@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cniyv243bsi2i"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_4e6c3"]
+[ext_resource type="Script" uid="uid://rkk1t5hentgh" path="res://Game/Props/Food/cucumber.gd" id="1_7j7yq"]
+[ext_resource type="PackedScene" uid="uid://421uem2e1w7v" path="res://Game/Props/Food/cucumber.tscn" id="2_d6ibq"]
+
+[resource]
+script = ExtResource("1_4e6c3")
+name = "Cucumber"
+description = "This Is Cucambre"
+model = ExtResource("2_d6ibq")
+item_script = ExtResource("1_7j7yq")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b8nxlsqtjel4d"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_gs16w"]
+[ext_resource type="Script" uid="uid://d3vx8umwjsl8r" path="res://Game/Props/Food/apple.gd" id="1_muamt"]
+[ext_resource type="PackedScene" uid="uid://cqqxfao2qclc5" path="res://Game/Props/Food/apple.tscn" id="2_1m6ri"]
+
+[resource]
+script = ExtResource("1_gs16w")
+name = "Apple"
+description = "This IS Apple"
+model = ExtResource("2_1m6ri")
+item_script = ExtResource("1_muamt")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://ivska7hbmtb1"]
+
+[ext_resource type="Script" uid="uid://x454um6uu2l6" path="res://Game/Scenes/Demo/CompFromSFS/Moduls/ModuleShowSignalData/ModuleShowSignalData.gd" id="1_mbkly"]
+[ext_resource type="PackedScene" uid="uid://bo72bcib3s3oc" path="res://Game/Scenes/Demo/CompFromSFS/BaseComp.gltf" id="2_c6ga6"]
+[ext_resource type="Shader" uid="uid://db0b42a5x127w" path="res://Game/Scenes/Demo/CompFromSFS/MonirotShader.gdshader" id="3_5q44k"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2p5g6"]
+viewport_path = NodePath("Gui/SubViewportContainer/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p5g6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x8uk1"]
+shader = ExtResource("3_5q44k")
+shader_parameter/brightness = 2.0
+shader_parameter/contrast = 1.10800005263
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.34400001634
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.21200001007
+shader_parameter/scanline_strength = 1.2450000591375
+shader_parameter/scanline_density = 1.56000005035
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.1050000524875
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 5.0000002375
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.60000002384186
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.070000003325
+
+[node name="BaseComp" type="Node3D" unique_id=1701021349 groups=["isActive"]]
+script = ExtResource("1_mbkly")
+
+[node name="BaseComp" parent="." unique_id=11780635 instance=ExtResource("2_c6ga6")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Gui" type="Node3D" parent="." unique_id=321902835]
+
+[node name="Sprite3D" type="Sprite3D" parent="Gui" unique_id=1488256178]
+transform = Transform3D(0.00073207286, -1.3748419e-05, 0.05990191, -0.0004552097, 0.07243269, 1.5578791e-05, -0.06887369, -0.00047887838, 0.00063660694, -0.47753426, 1.4073801, 0)
+extra_cull_margin = 54.85
+visibility_range_end = 35.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+double_sided = false
+texture = SubResource("ViewportTexture_2p5g6")
+region_rect = Rect2(0, -18.39, 120, 80)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Gui" unique_id=1927938661]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="Gui/SubViewportContainer" unique_id=1953803852]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="Gui/SubViewportContainer/SubViewport" unique_id=144300415]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="Gui/SubViewportContainer/SubViewport/Control" unique_id=342666877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Gui/SubViewportContainer/SubViewport/Control" unique_id=249051705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxLeft" type="VBoxContainer" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=865198769]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer/VBoxLeft" unique_id=1620407404]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="Panel" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer/VBoxLeft/MarginContainer" unique_id=1524959769]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="VBoxRight" type="VBoxContainer" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=1637087718]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer/VBoxRight" unique_id=1778520388]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="Panel" parent="Gui/SubViewportContainer/SubViewport/Control/HBoxContainer/VBoxRight/MarginContainer" unique_id=180515857]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2p5g6")
+
+[node name="View" type="Control" parent="Gui/SubViewportContainer/SubViewport" unique_id=2101627382]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Gui/SubViewportContainer/SubViewport/View" unique_id=2143382111]
+material = SubResource("ShaderMaterial_x8uk1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Audio" type="Node3D" parent="." unique_id=2931283]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=760165033]
+
+[node name="Buttons" type="Node3D" parent="." unique_id=449524986]

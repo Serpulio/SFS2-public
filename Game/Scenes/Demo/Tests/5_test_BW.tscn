@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://b13bbs5ob78uh"]
+
+[ext_resource type="Shader" uid="uid://dgfyiufgqbpc6" path="res://Content/Other/hdri/NightStarSky.gdshader" id="1_cw4sg"]
+[ext_resource type="PackedScene" uid="uid://blb6v181mvuss" path="res://Content/Audio/Ambient/SoundManager/SoundMenegerWind.tscn" id="3_pdmuk"]
+[ext_resource type="PackedScene" uid="uid://bq1lcnubkgo7g" path="res://Core/Entity/Player/Player.tscn" id="5_ts4po"]
+[ext_resource type="PackedScene" uid="uid://1t7m5dduht0k" path="res://Core/Systems/TickSystem/Component/tick_manager.tscn" id="6_llyp6"]
+[ext_resource type="Script" uid="uid://bphvpxgpsa8t2" path="res://Core/Systems/TickSystem/game_override/player_stats_change.gd" id="7_ank7i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyamn"]
+shader = ExtResource("1_cw4sg")
+shader_parameter/sky_color = Color(0, 0, 0, 1)
+shader_parameter/brightness = 10.0
+shader_parameter/exposure = 5.0
+shader_parameter/star_density = 15.0
+shader_parameter/star_threshold = 0.8499999810008
+shader_parameter/star_size = 0.15000000596046
+shader_parameter/star_size_randomness = 0.7999999821184
+shader_parameter/star_brightness_randomness = 0.999999977648
+shader_parameter/star_color = Color(0, 0, 1, 1)
+shader_parameter/blue_star_color = Color(0, 0, 1, 1)
+shader_parameter/red_star_color = Color(0, 0, 1, 1)
+shader_parameter/colored_star_amount = 0.55999998748288
+shader_parameter/color_variation = 0.8
+shader_parameter/cluster_strength = 0.999999977648
+shader_parameter/cluster_scale = 2.30000003427276
+shader_parameter/cluster_contrast = 1.5000000223518
+shader_parameter/movement_speed = 0.1999999955296
+shader_parameter/movement_direction = Vector3(1, -1, 0)
+shader_parameter/twinkle_speed = 0.80000001192096
+shader_parameter/twinkle_amount = 0.999999977648
+shader_parameter/enable_shooting_stars = false
+shader_parameter/shooting_star_count = 11
+shader_parameter/shooting_frequency = 0.15000000596046
+shader_parameter/shooting_speed = 2.25000003352768
+shader_parameter/trail_length = 0.69999998435361
+shader_parameter/trail_thickness = 0.0010000000475
+shader_parameter/trail_taper = 0.999999977648
+shader_parameter/head_size_mult = 3.0
+shader_parameter/shooting_brightness = 25.0
+shader_parameter/shooting_color = Color(1, 0.8666667, 0, 1)
+shader_parameter/fall_angle = 1.0
+shader_parameter/shooting_randomness = 1.0
+shader_parameter/path_spread = 0.7500000111759
+
+[sub_resource type="Sky" id="Sky_860qs"]
+sky_material = SubResource("ShaderMaterial_oyamn")
+
+[sub_resource type="Environment" id="Environment_pv035"]
+background_mode = 2
+sky = SubResource("Sky_860qs")
+ambient_light_source = 2
+ambient_light_color = Color(0.26, 0.26, 0.26, 1)
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(1, 1, 1, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.6245081
+fog_depth_begin = 20.0
+fog_depth_end = 75.0
+volumetric_fog_density = 0.3042
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 155.54
+volumetric_fog_detail_spread = 1.0606606
+volumetric_fog_ambient_inject = 16.0
+volumetric_fog_sky_affect = 0.0
+
+[node name="2Test" type="Node3D" unique_id=2026472481]
+
+[node name="Env" type="Node3D" parent="." unique_id=1973635008]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=1295012362]
+environment = SubResource("Environment_pv035")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=1279659262]
+transform = Transform3D(1, 0, 0, 0, -0.046438936, 0.9989212, 0, -0.9989212, -0.04643894, 0, -7.18697, 0)
+sky_mode = 2
+
+[node name="Audio" type="Node3D" parent="." unique_id=79810818]
+
+[node name="WorldAmbient" type="Node3D" parent="Audio" unique_id=1052400896]
+
+[node name="Other" type="Node3D" parent="Audio" unique_id=877168863]
+
+[node name="SoundMenegerWind" parent="Audio/Other" unique_id=1880261481 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.8486703, 0, 0.52892226, 0, 1, 0, -0.52892226, 0, 0.8486703, -35.842125, -36.931206, 24.209408)
+
+[node name="SoundMenegerWind2" parent="Audio/Other" unique_id=230364173 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.8486703, 0, 0.52892226, 0, 1, 0, -0.52892226, 0, 0.8486703, -35.842125, -36.931206, -88.77249)
+
+[node name="SoundMenegerWind3" parent="Audio/Other" unique_id=1716704148 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.49571344, 0, -0.86848617, 0, 1, 0, 0.86848617, 0, 0.49571344, -92.29083, -36.931206, -34.46573)
+
+[node name="SoundMenegerWind4" parent="Audio/Other" unique_id=1989221007 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.49571344, 0, -0.86848617, 0, 1, 0, 0.86848617, 0, 0.49571344, 20.606586, -36.931206, -30.097351)
+
+[node name="SoundMenegerWind5" parent="Audio/Other" unique_id=1782234905 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.8486703, 0, 0.52892226, 0, 1, 0, -0.52892226, 0, 0.8486703, -35.842125, 17.642403, 24.209408)
+
+[node name="SoundMenegerWind6" parent="Audio/Other" unique_id=137566780 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.8486703, 0, 0.52892226, 0, 1, 0, -0.52892226, 0, 0.8486703, -35.842125, 17.642403, -88.77249)
+
+[node name="SoundMenegerWind7" parent="Audio/Other" unique_id=711471995 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.49571344, 0, -0.86848617, 0, 1, 0, 0.86848617, 0, 0.49571344, -92.29083, 17.642403, -34.46573)
+
+[node name="SoundMenegerWind8" parent="Audio/Other" unique_id=82455909 instance=ExtResource("3_pdmuk")]
+transform = Transform3D(0.49571344, 0, -0.86848617, 0, 1, 0, 0.86848617, 0, 0.49571344, 20.606586, 17.642403, -30.097351)
+
+[node name="Walking" type="Node3D" parent="." unique_id=1325762526]
+
+[node name="Decorate" type="Node3D" parent="Walking" unique_id=1817672294]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Walking" unique_id=1038643728]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/CSGCombiner3D" unique_id=1200019667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.763672, -14.25, -36.5)
+use_collision = true
+size = Vector3(81, 26, 78)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/CSGCombiner3D/CSGBox3D" unique_id=1771628881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.69458, 0)
+operation = 2
+use_collision = true
+size = Vector3(85.173584, 20.61084, 70)
+
+[node name="GameObjects" type="Node3D" parent="." unique_id=1470204371]
+
+[node name="Props" type="Node3D" parent="GameObjects" unique_id=1308132388]
+
+[node name="Entity" type="Node3D" parent="GameObjects" unique_id=560550866]
+
+[node name="Player" parent="GameObjects/Entity" unique_id=509567977 instance=ExtResource("5_ts4po")]
+
+[node name="GameManager2" type="Node" parent="." unique_id=1750837017]
+
+[node name="TickManager" parent="GameManager2" unique_id=731469036 instance=ExtResource("6_llyp6")]
+
+[node name="player_stats_change" type="Node" parent="GameManager2/TickManager" unique_id=1206876359]
+script = ExtResource("7_ank7i")

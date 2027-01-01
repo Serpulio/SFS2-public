@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://nitb035mbnq8"]
+
+[ext_resource type="Script" uid="uid://dmn5jrfxey8y3" path="res://Core/ItemData/ItemResources/Item.gd" id="1_qpcmu"]
+[ext_resource type="PackedScene" uid="uid://bgc3iujqgtdbv" path="res://Content/Models/Test/Marsianin.glb" id="1_vfveg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_drp5j"]
+
+[resource]
+script = ExtResource("1_qpcmu")
+name = "Marisianin"
+description = "Is incredable marsianin"
+phisics_material = SubResource("PhysicsMaterial_drp5j")
+model = ExtResource("1_vfveg")
+metadata/_custom_type_script = "uid://dmn5jrfxey8y3"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://63b0ecfe43oj"]
+
+[ext_resource type="AudioStream" uid="uid://bqhm1pw37gd1" path="res://Core/Signals/Resourses/Random/noplayersonline/billi-dzhin-nasral-v-kuvshin.mp3" id="1_iwg5d"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_kk23w"]
+[ext_resource type="Texture2D" uid="uid://dlwjunn25fxin" path="res://Core/Signals/Resourses/Random/noplayersonline/Снимок экрана_20260421_213159.png" id="2_7g5w6"]
+
+[resource]
+script = ExtResource("1_kk23w")
+name = "single player"
+from = "planet 45"
+rare = 5
+price = 200
+text = "w4u9gpw4giw4thi"
+imeg = ExtResource("2_7g5w6")
+audio = ExtResource("1_iwg5d")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

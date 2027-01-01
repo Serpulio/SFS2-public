@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://b2yuu0i5uh1bm"]
+
+[ext_resource type="AudioStream" uid="uid://uih6dsro4jd5" path="res://Core/Signals/Resourses/Random/portal/monster-scream-aggressive.mp3" id="1_ofdxl"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_q134h"]
+[ext_resource type="Texture2D" uid="uid://qalqbr8b0oer" path="res://Core/Signals/Resourses/Random/portal/Снимок экрана_20260423_013418.png" id="2_ofdxl"]
+
+[resource]
+script = ExtResource("1_q134h")
+name = "Cube"
+from = "Moon"
+rare = 5
+price = 200
+text = "-3598y2gqh-5tg-hy6w54th"
+imeg = ExtResource("2_ofdxl")
+audio = ExtResource("1_ofdxl")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

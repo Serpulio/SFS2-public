@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://diswwatd4bwmq"]
+
+[ext_resource type="Script" uid="uid://dwdsgumdbbb4r" path="res://Content/Audio/Ambient/SoundManager/sound_meneger_forest.gd" id="1_sj88i"]
+
+[node name="SoundMenegerForest" type="Node3D" unique_id=1820138218]
+script = ExtResource("1_sj88i")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1900978982]
+volume_db = 15.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://b3h0kyvtjnm35"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_1elww"]
+[ext_resource type="AudioStream" uid="uid://cy28j6abify3h" path="res://Core/Signals/Resourses/Random/Saturn/laser_beam_impact_lp_01.wav" id="1_ndo6s"]
+[ext_resource type="Texture2D" uid="uid://w0kl8byibgia" path="res://Core/Signals/Resourses/Random/Saturn/Saturn.png" id="2_pa2w0"]
+
+[resource]
+script = ExtResource("1_1elww")
+name = "Saturn"
+from = "Saturn"
+rare = 5
+price = 500
+text = "not text"
+imeg = ExtResource("2_pa2w0")
+audio = ExtResource("1_ndo6s")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

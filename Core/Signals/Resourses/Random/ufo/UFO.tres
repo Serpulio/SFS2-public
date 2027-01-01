@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://tttt206k7gq4"]
+
+[ext_resource type="AudioStream" uid="uid://qenydkca4c0m" path="res://Core/Signals/Resourses/Random/ufo/ufoflying.mp3" id="1_7c1rj"]
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_racd4"]
+[ext_resource type="Texture2D" uid="uid://bb3g23voif3qm" path="res://Core/Signals/Resourses/Random/ufo/Снимок экрана_20260421_212203.png" id="2_xocp6"]
+
+[resource]
+script = ExtResource("1_racd4")
+name = "UFO"
+from = "Planet U85"
+rare = 8
+price = 20000
+text = "myaw myaw myaw myaw"
+imeg = ExtResource("2_xocp6")
+audio = ExtResource("1_7c1rj")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

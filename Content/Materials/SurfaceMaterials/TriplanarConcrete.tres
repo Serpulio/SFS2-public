@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ciurmle2evlow"]
+
+[ext_resource type="Texture2D" uid="uid://u4hwfkad7ggv" path="res://Content/Materials/SurfaceSprites/Concrete.png" id="1_asaah"]
+
+[resource]
+albedo_texture = ExtResource("1_asaah")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

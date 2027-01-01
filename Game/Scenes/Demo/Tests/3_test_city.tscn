@@ -1,0 +1,374 @@
+[gd_scene format=3 uid="uid://dv4wbb8tr8l63"]
+
+[ext_resource type="PackedScene" uid="uid://bq1lcnubkgo7g" path="res://Core/Entity/Player/Player.tscn" id="1_5jygt"]
+[ext_resource type="Script" uid="uid://criqttbr8ig1" path="res://Core/ItemData/PropInstance/prop_instance.gd" id="1_j83d6"]
+[ext_resource type="Shader" uid="uid://dgfyiufgqbpc6" path="res://Content/Other/hdri/NightStarSky.gdshader" id="1_oyamn"]
+[ext_resource type="Resource" uid="uid://c3x3hcihais23" path="res://Game/ItemDataBase/Items/TestItem.tres" id="2_bmdpb"]
+[ext_resource type="Material" uid="uid://b4jqyb1hurud1" path="res://Content/Materials/SurfaceMaterials/TriplanarDirt.tres" id="2_pkp78"]
+[ext_resource type="Material" uid="uid://du8y7i6vvulnl" path="res://Content/Materials/SurfaceMaterials/TriplanarConcrete2.tres" id="3_gdkwd"]
+[ext_resource type="Material" uid="uid://dckojmk6m1oj7" path="res://Content/Materials/SurfaceMaterials/TriplanarTile.tres" id="4_1r6uk"]
+[ext_resource type="Script" uid="uid://bphvpxgpsa8t2" path="res://Core/Systems/TickSystem/game_override/player_stats_change.gd" id="4_f18wl"]
+[ext_resource type="PackedScene" uid="uid://1t7m5dduht0k" path="res://Core/Systems/TickSystem/Component/tick_manager.tscn" id="5_bmdpb"]
+[ext_resource type="Material" uid="uid://76g1dcial7bu" path="res://Content/Materials/SurfaceMaterials/TriplanarBrick.tres" id="5_xnqcm"]
+[ext_resource type="Material" uid="uid://ciurmle2evlow" path="res://Content/Materials/SurfaceMaterials/TriplanarConcrete.tres" id="6_gdkwd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyamn"]
+shader = ExtResource("1_oyamn")
+shader_parameter/sky_color = Color(0.17942357, 0.04220192, 0.21708617, 1)
+shader_parameter/brightness = 3.15000004693878
+shader_parameter/exposure = 1.0
+shader_parameter/star_density = 50.0
+shader_parameter/star_threshold = 0.8499999810008
+shader_parameter/star_size = 0.10000000475
+shader_parameter/star_size_randomness = 0.2999999932944
+shader_parameter/star_brightness_randomness = 0.999999977648
+shader_parameter/star_color = Color(0.8, 0.85, 1, 1)
+shader_parameter/blue_star_color = Color(0.3, 0.5, 1, 1)
+shader_parameter/red_star_color = Color(1, 0.95000005, 0.25, 1)
+shader_parameter/colored_star_amount = 0.32999999262384
+shader_parameter/color_variation = 0.65999998524768
+shader_parameter/cluster_strength = 0.999999977648
+shader_parameter/cluster_scale = 2.30000003427276
+shader_parameter/cluster_contrast = 1.5000000223518
+shader_parameter/movement_speed = 0.1999999955296
+shader_parameter/movement_direction = Vector3(1, -1, 0)
+shader_parameter/twinkle_speed = 0.80000001192096
+shader_parameter/twinkle_amount = 0.999999977648
+shader_parameter/enable_shooting_stars = true
+shader_parameter/shooting_star_count = 19
+shader_parameter/shooting_frequency = 0.25000000745058004
+shader_parameter/shooting_speed = 0.40000000596046
+shader_parameter/trail_length = 0.69999998435361
+shader_parameter/trail_thickness = 0.0010000000475
+shader_parameter/trail_taper = 0.999999977648
+shader_parameter/head_size_mult = 1.5000000149012
+shader_parameter/shooting_brightness = 6.30000008642696
+shader_parameter/shooting_color = Color(1, 0.8666667, 0, 1)
+shader_parameter/fall_angle = 1.0
+shader_parameter/shooting_randomness = 1.0
+shader_parameter/path_spread = 0.7500000111759
+
+[sub_resource type="Sky" id="Sky_sap4f"]
+sky_material = SubResource("ShaderMaterial_oyamn")
+
+[sub_resource type="Environment" id="Environment_pv035"]
+background_mode = 2
+sky = SubResource("Sky_sap4f")
+ambient_light_source = 3
+tonemap_mode = 3
+tonemap_exposure = 1.25
+ssao_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.15686275, 0.05490196, 0.10980392, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 0.7793602
+fog_depth_end = 30.0
+volumetric_fog_density = 0.3042
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 155.54
+volumetric_fog_detail_spread = 1.0606606
+volumetric_fog_ambient_inject = 16.0
+volumetric_fog_sky_affect = 0.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1r6uk"]
+auto_exposure_enabled = true
+auto_exposure_scale = 0.05
+
+[node name="Map" type="Node3D" unique_id=2026472481]
+
+[node name="Env" type="Node3D" parent="." unique_id=1973635008]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=1295012362]
+environment = SubResource("Environment_pv035")
+camera_attributes = SubResource("CameraAttributesPractical_1r6uk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=1847752267]
+transform = Transform3D(1, 0, 0, 0, -0.6691307, 0.74314475, 0, -0.7431448, -0.6691306, 0, 0, 0)
+light_color = Color(0.9454569, 0.82229626, 0.7295633, 1)
+light_energy = 1.019
+shadow_enabled = true
+
+[node name="Audio" type="Node3D" parent="." unique_id=79810818]
+
+[node name="WorldAmbient" type="Node3D" parent="Audio" unique_id=1052400896]
+
+[node name="Other" type="Node3D" parent="Audio" unique_id=877168863]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio/Other" unique_id=563556479]
+volume_db = 5.0
+autoplay = true
+bus = &"Ambient"
+
+[node name="Walking" type="Node3D" parent="." unique_id=1325762526]
+
+[node name="Decorate" type="Node3D" parent="Walking" unique_id=1817672294]
+
+[node name="Ground" type="Node3D" parent="Walking" unique_id=324737207]
+
+[node name="Basement" type="CSGCombiner3D" parent="Walking/Ground" unique_id=836898250]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=639592044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+size = Vector3(70, 1, 70)
+material = ExtResource("2_pkp78")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=152064041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -1.440928, 0)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=93187222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.440928, 20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=1922158224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1.440928, 20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=1224472900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -1.440928, 20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=852090529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.440928, -20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=1247217385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1.440928, -20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Walking/Ground/Basement" unique_id=226597285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -1.440928, -20)
+size = Vector3(15, 1, 15)
+material = ExtResource("3_gdkwd")
+
+[node name="Wall" type="CSGCombiner3D" parent="Walking/Ground" unique_id=1586725178]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Ground/Wall" unique_id=592610534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+size = Vector3(70, 20, 70)
+material = ExtResource("4_1r6uk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Ground/Wall" unique_id=1748408868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+operation = 2
+size = Vector3(65, 20, 65)
+material = ExtResource("4_1r6uk")
+
+[node name="Homes" type="Node3D" parent="Walking" unique_id=1797125254]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Walking/Homes" unique_id=5667312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2413025, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D" unique_id=1160620569]
+size = Vector3(15, 1, 15)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D" unique_id=1919378710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(14, 4, 14)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=2047845624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.018225908, 6.5)
+operation = 2
+size = Vector3(1.5, 2, 2)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=1762097558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.018225908, -0.5)
+operation = 2
+size = Vector3(3, 2, 1.5)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=2060064354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.018225908, 2)
+operation = 2
+size = Vector3(1.5, 2, 3)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=1126926416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1478548, 0)
+operation = 2
+size = Vector3(5, 2.325, 13)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=1404895089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1478548, -2.5)
+operation = 2
+size = Vector3(7, 2.325, 8)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D/CSGBox3D2" unique_id=1404228520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1478548, 4.5)
+operation = 2
+size = Vector3(7, 2.325, 4)
+material = ExtResource("5_xnqcm")
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="Walking/Homes" unique_id=1563747710]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, -1.2413025, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2" unique_id=748803319]
+size = Vector3(15, 1, 15)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2" unique_id=818802036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(14, 4, 14)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=1371542374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.018225908, 6.5)
+operation = 2
+size = Vector3(1.5, 2, 2)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=1835215941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.018225908, -0.5)
+operation = 2
+size = Vector3(3, 2, 1.5)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=959285631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.018225908, 2)
+operation = 2
+size = Vector3(1.5, 2, 3)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=1442081645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1478548, 0)
+operation = 2
+size = Vector3(5, 2.325, 13)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=2083844403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1478548, -2.5)
+operation = 2
+size = Vector3(7, 2.325, 8)
+material = ExtResource("6_gdkwd")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Walking/Homes/CSGCombiner3D2/CSGBox3D2" unique_id=1011485874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1478548, 4.5)
+operation = 2
+size = Vector3(7, 2.325, 4)
+material = ExtResource("6_gdkwd")
+
+[node name="Node3D3" type="Node3D" parent="Walking" unique_id=2101255596]
+
+[node name="GameObjects" type="Node3D" parent="." unique_id=1470204371]
+
+[node name="Props" type="Node3D" parent="GameObjects" unique_id=1308132388]
+
+[node name="ItemInstance" type="Node3D" parent="GameObjects/Props" unique_id=304837758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.308472, -13.412848)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance2" type="Node3D" parent="GameObjects/Props" unique_id=1330091376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.22559, -13.412848)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance3" type="Node3D" parent="GameObjects/Props" unique_id=684616328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.258495, -13.412848)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance4" type="Node3D" parent="GameObjects/Props" unique_id=1049796000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.308472, -6.968396)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance5" type="Node3D" parent="GameObjects/Props" unique_id=859338625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.22559, -6.968396)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance6" type="Node3D" parent="GameObjects/Props" unique_id=1205749154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.258495, -6.968396)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance7" type="Node3D" parent="GameObjects/Props" unique_id=1236807644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.308472, 0.031603813)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance8" type="Node3D" parent="GameObjects/Props" unique_id=1220139853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.22559, 0.031603813)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance9" type="Node3D" parent="GameObjects/Props" unique_id=941912979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.258495, 0.031603813)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance10" type="Node3D" parent="GameObjects/Props" unique_id=1385434326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.308472, 7.031604)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance11" type="Node3D" parent="GameObjects/Props" unique_id=987044731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.22559, 7.031604)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance12" type="Node3D" parent="GameObjects/Props" unique_id=1053685531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.258495, 7.031604)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance13" type="Node3D" parent="GameObjects/Props" unique_id=1450211755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2911, 7)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance14" type="Node3D" parent="GameObjects/Props" unique_id=809962977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2911, 7)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="ItemInstance15" type="Node3D" parent="GameObjects/Props" unique_id=244694296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2911, 7)
+script = ExtResource("1_j83d6")
+item_resource = ExtResource("2_bmdpb")
+metadata/_custom_type_script = "uid://criqttbr8ig1"
+
+[node name="Entity" type="Node3D" parent="GameObjects" unique_id=560550866]
+
+[node name="Player" parent="GameObjects/Entity" unique_id=509567977 instance=ExtResource("1_5jygt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.11678, 0, -21.160507)
+
+[node name="GameManager" type="Node" parent="." unique_id=158420287]
+
+[node name="TickManager" parent="GameManager" unique_id=2045066572 instance=ExtResource("5_bmdpb")]
+
+[node name="player_stats_change" type="Node" parent="GameManager/TickManager" unique_id=1529047146]
+script = ExtResource("4_f18wl")

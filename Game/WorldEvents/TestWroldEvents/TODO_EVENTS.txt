@@ -1,0 +1,20 @@
+
+==========================================================
+			TODO	
+==========================================================
+
+
+WORLD EVENT INSTANCE DATA << Class
+
+to_child_scene <- add-child()
+world_event_script -> to child
+time out time <- sets // fro the save system
+int world_event_progress // why not BTWWW 
+
+		wrold_enevt_instance
+	{
+	
+	0x0001	Create a timer -> set timeout to queue_free -> start timer
+	0x0010  Create a Node3D -> node.set_script(world_event_script) -> script.start()
+
+	}

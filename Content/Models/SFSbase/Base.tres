@@ -1,0 +1,9 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://cmqhsqax2c16b"]
+
+[ext_resource type="Texture2D" uid="uid://v4ih2ylxqs3h" path="res://Content/Models/SFSbase/ralbase-1.png" id="1_7ayxa"]
+
+[resource]
+albedo_texture = ExtResource("1_7ayxa")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

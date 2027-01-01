@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameSignal" format=3 uid="uid://b74t8xyp5dteu"]
+
+[ext_resource type="Script" uid="uid://cxvpvgil8qkl2" path="res://Core/Signals/SignalItem.gd" id="1_4b5pt"]
+[ext_resource type="AudioStream" uid="uid://oi11naejkbky" path="res://Core/Signals/Resourses/Random/marsiani/ufo-toilet.mp3" id="1_c6xpf"]
+[ext_resource type="Texture2D" uid="uid://h5iupi03ontc" path="res://Core/Signals/Resourses/Random/marsiani/Mars.png" id="2_j1oai"]
+
+[resource]
+script = ExtResource("1_4b5pt")
+name = "red dot"
+from = "sweet dreams"
+rare = 3
+price = 20
+text = "p9358ghwerpoiwgph"
+imeg = ExtResource("2_j1oai")
+audio = ExtResource("1_c6xpf")
+metadata/_custom_type_script = "uid://cxvpvgil8qkl2"

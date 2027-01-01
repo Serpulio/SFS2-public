@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drtsky5sfq0ob"]
+
+[ext_resource type="Script" uid="uid://c6qrpqxmgldxb" path="res://Game/WorldEvents/TestWroldEvents/world_event_strange_music.gd" id="1_baiqh"]
+[ext_resource type="Script" uid="uid://8o2uvfpro2q2" path="res://Core/TOS/TerrySong/terry_song.gd" id="1_sb6pb"]
+[ext_resource type="Texture2D" uid="uid://cs4pht55w4sq0" path="res://Content/Materials/Sprites/GameBG/Cucumbershot_20260923.png" id="3_6svef"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_6svef"]
+
+[node name="StrangeMusic" type="Node3D" unique_id=899326827]
+script = ExtResource("1_baiqh")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=847881943]
+stream = SubResource("AudioStreamGenerator_6svef")
+script = ExtResource("1_sb6pb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1094180874]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=760686564]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1998671823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 143.01468, 0)
+pixel_size = 0.0007
+billboard = 1
+double_sided = false
+no_depth_test = true
+fixed_size = true
+texture_filter = 2
+texture = ExtResource("3_6svef")

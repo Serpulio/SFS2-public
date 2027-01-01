@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://ciwpw3fdquiqd"]
+
+[ext_resource type="Script" uid="uid://cfqvk5gh0obwi" path="res://Core/Entity/Player/Components/stats.gd" id="1_br8kb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_br8kb"]
+bg_color = Color(0.60365367, 0.6036532, 0.60365295, 0.78431374)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 6
+
+[node name="Interface" type="Control" unique_id=2065497607]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2048302833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_br8kb")
+
+[node name="Margin" type="MarginContainer" parent="HBoxContainer" unique_id=722073622]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="Stats" type="MarginContainer" parent="HBoxContainer/Margin" unique_id=477333599]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+
+[node name="Panel" type="Panel" parent="HBoxContainer/Margin/Stats" unique_id=1146284707]
+visible = false
+custom_minimum_size = Vector2(6.25, 37.065)
+layout_mode = 2
+theme_type_variation = &"GameBackgroundPanel"
+
+[node name="Stats" type="MarginContainer" parent="HBoxContainer/Margin/Stats" unique_id=1658066303]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Stats" type="VBoxContainer" parent="HBoxContainer/Margin/Stats/Stats" unique_id=828872036]
+layout_mode = 2
+size_flags_vertical = 3
+layout_direction = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Food" type="HBoxContainer" parent="HBoxContainer/Margin/Stats/Stats/Stats" unique_id=233802799]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Food" unique_id=1220308]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.48333335, 0, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "F:"
+
+[node name="Value" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Food" unique_id=309348113]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.48333335, 0, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "100"
+
+[node name="Energy" type="HBoxContainer" parent="HBoxContainer/Margin/Stats/Stats/Stats" unique_id=425470498]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Energy" unique_id=673100539]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.8666668, 1, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "S:"
+
+[node name="Value" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Energy" unique_id=1436787541]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.8666668, 1, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "100"
+
+[node name="Money" type="HBoxContainer" parent="HBoxContainer/Margin/Stats/Stats/Stats" unique_id=1820785525]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Money" unique_id=1703165559]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "$:"
+
+[node name="Value" type="Label" parent="HBoxContainer/Margin/Stats/Stats/Stats/Money" unique_id=1915267023]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 35
+text = "100"
+
+[node name="Panel" type="Panel" parent="." unique_id=1604247121]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -5.0
+offset_right = 2.5
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_br8kb")
